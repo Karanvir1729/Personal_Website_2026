@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowRight, Sparkles, Terminal, FolderOpen, Gamepad2, Briefcase } from 'lucide-react';
+import { X, ArrowRight, Sparkles, Terminal, FolderOpen, Gamepad2, Briefcase, BarChart3 } from 'lucide-react';
 
 interface TourStep {
     title: string;
@@ -26,8 +26,14 @@ const tourSteps: TourStep[] = [
         highlight: "desktop-icons",
     },
     {
+        title: "Ship Log",
+        description: "Want the receipts? Ship Log counts a year of output — App Store releases, Paxel reports from Y Combinator, agent hours by month, and a month-by-month shipping timeline.",
+        icon: <BarChart3 className="w-8 h-8" />,
+        highlight: "shiplog",
+    },
+    {
         title: "Terminal Power",
-        description: "I'm a command-line enthusiast! Open the Terminal and try commands like 'help', 'ls', or 'cat about.txt'",
+        description: "I'm a command-line enthusiast! Open the Terminal and try 'help', 'ls projects', 'cat about.txt', or 'shiplog'.",
         icon: <Terminal className="w-8 h-8" />,
         highlight: "terminal-icon",
     },

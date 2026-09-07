@@ -1,0 +1,214 @@
+{
+    "generatedOn": "2026-09-07",
+    "window": "Sep 2025 – Sep 2026",
+    "intro": "A year of output, counted rather than claimed. Everything below is either a public artefact you can open, a figure taken verbatim from a Paxel report, or a number computed from local agent transcripts — labelled as an estimate where it is one.",
+    "hero": [
+        {
+            "id": "app-store",
+            "value": "2",
+            "label": "apps live on the iOS App Store",
+            "sub": "Daybot (Aug 2026) and Ninja Knife Dodge (v2.2, Aug 2026)",
+            "links": [
+                { "label": "Daybot", "url": "https://apps.apple.com/us/app/daybot/id6795830062" },
+                { "label": "Ninja Knife Dodge", "url": "https://apps.apple.com/us/app/ninja-knife-dodge/id6739188629" }
+            ]
+        },
+        {
+            "id": "web-products",
+            "value": "3",
+            "label": "live web products",
+            "sub": "An AI store builder, an inventory-optimization SaaS and an explainable astrology engine",
+            "links": [
+                { "label": "daybot.ca", "url": "https://daybot.ca" },
+                { "label": "tarazoo.shop", "url": "https://tarazoo.shop" },
+                { "label": "kundli-six.vercel.app", "url": "https://kundli-six.vercel.app" }
+            ]
+        },
+        {
+            "id": "agent-sessions",
+            "value": "~2,850",
+            "label": "AI-agent sessions in 12 months",
+            "sub": "Codex 2,683 · Claude Code 81 · Antigravity 89",
+            "links": []
+        },
+        {
+            "id": "tool-calls",
+            "value": "~143K",
+            "label": "agent tool calls",
+            "sub": "112,868 from Codex plus 30,039 from Claude Code",
+            "links": []
+        },
+        {
+            "id": "paxel-peak",
+            "value": "1,818",
+            "label": "sessions / 491 h in one Paxel upload",
+            "sub": "Report #42, 24 Aug 2026 — 332,827 lines shipped",
+            "links": []
+        }
+    ],
+    "paxel": {
+        "title": "Paxel by Y Combinator",
+        "blurb": "Paxel is a Y Combinator tool that reads raw coding-agent session logs (Claude Code, Codex, Cursor) and reports back on what was actually built. These are five of the nineteen reports run on Karan's own sessions.",
+        "privacyNote": "Reports #39, #42 and #43 are private; their figures are reproduced here from the reports themselves.",
+        "reports": [
+            {
+                "id": "36",
+                "name": "#36 · All projects (4 repos)",
+                "date": "18 Jul 2026",
+                "url": "https://paxel.ycombinator.com/results/ehmaynfu/v3",
+                "visibility": "public",
+                "stats": [
+                    { "label": "sessions", "value": "390" },
+                    { "label": "hours", "value": "529" },
+                    { "label": "lines shipped", "value": "150,978" },
+                    { "label": "commits", "value": "749" },
+                    { "label": "agents at once", "value": "7" },
+                    { "label": "shipping streak", "value": "21 days" }
+                ]
+            },
+            {
+                "id": "37",
+                "name": "#37 · store-builder",
+                "date": "29 Jul 2026",
+                "url": "https://paxel.ycombinator.com/results/slodzsk2/v3",
+                "visibility": "public",
+                "stats": [
+                    { "label": "lines shipped", "value": "93,160" },
+                    { "label": "commits", "value": "510" },
+                    { "label": "pull requests", "value": "38" },
+                    { "label": "hours", "value": "31" },
+                    { "label": "plan-first", "value": "62%" }
+                ]
+            },
+            {
+                "id": "39",
+                "name": "#39 · store-builder (Daybot)",
+                "date": "8 Aug 2026",
+                "url": "",
+                "visibility": "private",
+                "stats": [
+                    { "label": "lines shipped", "value": "133,098" },
+                    { "label": "commits", "value": "568" },
+                    { "label": "hours", "value": "122" },
+                    { "label": "shipping streak", "value": "20 days" },
+                    { "label": "features / fixes", "value": "64 / 96" }
+                ]
+            },
+            {
+                "id": "42",
+                "name": "#42 · All projects (2 repos)",
+                "date": "24 Aug 2026",
+                "url": "",
+                "visibility": "private",
+                "stats": [
+                    { "label": "sessions", "value": "1,818" },
+                    { "label": "hours", "value": "491" },
+                    { "label": "lines shipped", "value": "332,827" },
+                    { "label": "agents at once", "value": "7" },
+                    { "label": "plan-first", "value": "59%" }
+                ]
+            },
+            {
+                "id": "43",
+                "name": "#43 · RacquetAI",
+                "date": "25 Aug 2026",
+                "url": "",
+                "visibility": "private",
+                "stats": [
+                    { "label": "lines shipped", "value": "295,567" },
+                    { "label": "commits", "value": "110" },
+                    { "label": "built in", "value": "9 days" },
+                    { "label": "hours", "value": "74" },
+                    { "label": "features / fixes", "value": "41 / 27" }
+                ]
+            }
+        ],
+        "quotes": [
+            {
+                "text": "You direct AI through production fixes, hardware tests, security gates, and deployments without letting it outrun judgment.",
+                "source": "Paxel report #36, Jul 2026"
+            },
+            {
+                "text": "Strongest when you act as the architect of AI-agent workflows, setting constraints, safety rails, schemas, and product direction.",
+                "source": "Paxel report #42, Aug 2026"
+            }
+        ]
+    },
+    "agentHours": {
+        "title": "Agent hours by month, 2026",
+        "note": "Estimated from local Codex, Claude Code and Antigravity transcript timestamps, capped at 16 h per session. September is month-to-date.",
+        "unit": "h",
+        "months": [
+            { "month": "Mar", "hours": 133 },
+            { "month": "Apr", "hours": 244 },
+            { "month": "May", "hours": 202 },
+            { "month": "Jun", "hours": 188 },
+            { "month": "Jul", "hours": 113 },
+            { "month": "Aug", "hours": 365 },
+            { "month": "Sep", "hours": 92, "partial": true }
+        ]
+    },
+    "timeline": [
+        {
+            "period": "Sep 2025",
+            "title": "Hack the North win",
+            "detail": "Tarazoo takes the Shopify challenge at Hack the North 2025 and turns into a real inventory-optimization SaaS. Also ships Tula (supply-chain optimizer + WMS) and Harvest-Demo, a grouping-aware MILP in Pyomo."
+        },
+        {
+            "period": "Oct 2025",
+            "title": "JobsScraper",
+            "detail": "Scraper covering 1,000+ Canadian home-service providers."
+        },
+        {
+            "period": "Nov – Dec 2025",
+            "title": "Models and boilerplates",
+            "detail": "Fine-tunes CodeT5 and PLBART into a Python→Java translator hitting a 78% compilation rate, publishes 24+ from-scratch model implementations, and builds StreamerMarket with escrow and a double-entry ledger."
+        },
+        {
+            "period": "Jan 2026",
+            "title": "Fuel Up Advisor",
+            "detail": "Hackville build: live gas prices, CPLEX fill-up optimization and Vertex AI RAG price forecasting, with a companion mobile app."
+        },
+        {
+            "period": "Feb 2026",
+            "title": "LockedLLM and mongobleed",
+            "detail": "A branded LLM app plus a MongoDB memory-leak demonstrator and detector."
+        },
+        {
+            "period": "Mar 2026",
+            "title": "ChatGuard",
+            "detail": "Crawls every 2026 UTM course page with parallel subagents so students can look up any course's AI policy. Also an automated short-video pipeline and a set of 3D-printed iPhone 17 cases."
+        },
+        {
+            "period": "Apr 2026",
+            "title": "Daybot begins",
+            "detail": "First commits on the AI store builder that becomes Daybot. On the side, an exact alpha-beta Mancala solver with a self-play RL agent."
+        },
+        {
+            "period": "May 2026",
+            "title": "Codexa Voice",
+            "detail": "Voice-first Codex workbench built for a voice-agent hackathon. Its Codex Phone Supervisor orchestrates roughly 2,400 Codex sessions in a single week, auto-building full-stack apps from phone calls."
+        },
+        {
+            "period": "Jun 2026",
+            "title": "320 commits in one month",
+            "detail": "Daybot's heaviest build month. Polar Parts, a store Daybot generated end to end, takes CA$600 in its first week."
+        },
+        {
+            "period": "Jul 2026",
+            "title": "Fundraising and games",
+            "detail": "Investor deck to N49P, a native macOS memory-pressure menu-bar utility, and the start of Ninja Knife Dodge."
+        },
+        {
+            "period": "Aug 2026",
+            "title": "Two App Store releases",
+            "detail": "Daybot goes live on the App Store on 3 Aug and Ninja Knife Dodge v2.2 on 13 Aug. RacquetAI is built in 9 days and pushed to TestFlight, Kundli and the six-PoC CMIF portfolio land, and a PearX R1 sync with Pear VC happens on 14 Aug."
+        },
+        {
+            "period": "Sep 2026",
+            "title": "RallyLens and a research paper",
+            "detail": "A fully on-device SwiftUI table-tennis analytics app, and a draft paper on fitting a 27B-parameter model into a Raspberry Pi 5's 4 GB of RAM."
+        }
+    ],
+    "footnote": "Session, tool-call and hour figures were computed on 7 Sep 2026 from local Codex, Claude Code and Antigravity transcripts on Karan's own machine; hours are estimates derived from transcript timestamps and capped at 16 h per session. Line, commit and session counts in the Paxel panel are quoted from the reports themselves. GitHub's headline contribution total is deliberately not shown here, because an automated repo inflates it."
+}

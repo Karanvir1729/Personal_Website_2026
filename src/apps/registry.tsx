@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { LayoutGrid, Terminal, FolderOpen, User, Briefcase, Cpu, FileText, Gamepad2, Keyboard, Box, Sparkles } from 'lucide-react';
+import { LayoutGrid, Terminal, FolderOpen, User, Briefcase, Cpu, FileText, Gamepad2, Keyboard, Box, Sparkles, Rocket } from 'lucide-react';
 import { Projects } from './Projects/Projects';
+import { ShipLog } from './ShipLog/ShipLog';
 import { Experience } from './Experience/Experience';
 import { About } from './About/About';
 import { Skills } from './Skills/Skills';
@@ -41,6 +42,14 @@ export const apps: Record<string, App> = {
         component: <Projects />,
         width: 900,
         height: 700,
+    },
+    shiplog: {
+        id: 'shiplog',
+        title: 'Ship Log',
+        icon: <Rocket size={24} />,
+        component: <ShipLog />,
+        width: 960,
+        height: 760,
     },
     experience: {
         id: 'experience',

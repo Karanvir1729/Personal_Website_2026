@@ -1,0 +1,163 @@
+%-------------------------
+% Karanvir (Karan) Khanna — One-page resume
+% Compile: latexmk -pdf resume_one_page.tex
+% Body text is 10pt (\small at an 11pt base) — do not shrink further.
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins tuned tighter than the two-page master to fit one page at 10pt body
+\addtolength{\oddsidemargin}{-0.75in}
+\addtolength{\evensidemargin}{-0.75in}
+\addtolength{\textwidth}{1.5in}
+\addtolength{\topmargin}{-.8in}
+\addtolength{\textheight}{1.65in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-9pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+\pdfgentounicode=1
+
+%---------- Custom commands ----------
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-3pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textbf{\small#3} & \small #4 \\
+    \end{tabular*}\vspace{-4pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \vspace{2pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-4pt}
+}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*, itemsep=0pt, parsep=0pt, topsep=1pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{0pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt, parsep=0pt, topsep=1pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+%-------------------------------------------
+\begin{document}
+
+%---------- HEADING ----------
+\begin{center}
+    \textbf{\LARGE \scshape Karanvir (Karan) Khanna} \\ \vspace{2pt}
+    \small \textbf{Software Engineer · Co-founder, Daybot · Applied ML, Optimization \& Agentic Systems} \\ \vspace{3pt}
+    \small 416-347-3761 $|$
+    \href{mailto:karanvir.khanna@mail.utoronto.ca}{\underline{karanvir.khanna@mail.utoronto.ca}} $|$
+    \href{https://kkaranvir.me}{\underline{kkaranvir.me}} $|$
+    \href{https://github.com/Karanvir1729}{\underline{GitHub}} $|$
+    \href{https://www.linkedin.com/in/karanvir-khanna-b7013b24b/}{\underline{LinkedIn}}
+\end{center}
+\vspace{-4pt}
+
+%----------- SUMMARY -----------
+\section{Summary}
+\vspace{2pt}
+\small{
+Co-founder and founding engineer of \textbf{Daybot}, an AI storefront builder live on the iOS App Store and the web, built from a \textbf{587-file, $\sim$119K-line} FastAPI + React + Expo codebase (\textbf{825 commits} in four months). Previously shipped GCP-native ML and MILP optimization at IPPINKA (\textbf{5,000+ SKUs}, \textbf{+23\%} turnover) and LLM tooling at KPMG (\textbf{--60\%} review time). \textbf{Hack the North 2025 winner}; UofT CS Specialist, 3.7 GPA.
+}
+\vspace{2pt}
+
+%----------- EXPERIENCE -----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Co-founder \& Founding Engineer --- \href{https://daybot.ca}{\underline{Daybot}}}{Apr. 2026 -- Present}
+      {Daybot (daybot.ca)}{Toronto, ON}
+      \resumeItemListStart
+        \resumeItem{Built an AI storefront builder end to end --- a merchant describes a niche and Daybot returns a checkout-ready store with supplier catalog, \textbf{Stripe} checkout, SEO pages, accounts, custom domains and payouts: \textbf{825 commits}, \textbf{$\sim$587 files, $\sim$119K lines} of Python/TypeScript.}
+        \resumeItem{Architected a single \textbf{FastAPI} function on Vercel over \textbf{Cloudflare D1} (SQL schema as source of truth) with a \textbf{Vite + React} SPA, and shipped \textbf{iOS + Android} from one \textbf{Expo SDK 57} codebase; iOS app live on the App Store.}
+        \resumeItem{Designed an \textbf{OpenRouter} multi-model layer that fans prompts out in parallel and takes the first schema-valid JSON response, hardened by a hermetic \textbf{pytest/Playwright/jest} suite. \href{https://polarparts.ca}{\underline{Polar Parts}}, a Daybot store, took \textbf{CA\$600 in week one}.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Machine Learning Engineer \& E-Commerce Architect}{Jun. 2024 -- Sept. 2025}
+      {IPPINKA}{Toronto, ON}
+      \resumeItemListStart
+        \resumeItem{Architected an \textbf{event-driven} inventory and order sync platform on \textbf{GCP} (\textbf{Pub/Sub}, Cloud Functions) across OMS/WMS, Shopify and Amazon for \textbf{5,000+ SKUs}.}
+        \resumeItem{Engineered a \textbf{BigQuery} pipeline over \textbf{10+ years} of data; \textbf{demand forecasting} models cut stockouts and lifted inventory turnover \textbf{23\%}, \textbf{Vertex AI} semantic search raised search-to-cart \textbf{18\%}, and a \textbf{Firestore} layer replacing a Sheets backend cut API latency \textbf{35\%}.}
+        \resumeItem{Wrote a \textbf{Pyomo} + \textbf{SCIP/CPLEX} purchase-order optimizer over MOQ, lead-time and budget constraints; built SAP B1 and Moneris middleware; mentored \textbf{3 developers}.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {AI/ML Engineer --- Data Governance}{May 2023 -- Oct. 2023}
+      {KPMG LLP}{Toronto, ON}
+      \resumeItemListStart
+        \resumeItem{Built \textbf{LLM-powered assistants} (OpenAI, Gemini) for governance workflows, cutting manual compliance review time \textbf{60\%}; designed \textbf{GCP/Azure ML} architectures for PII detection across multi-cloud data lakes.}
+        \resumeItem{Implemented MDM fuzzy-matching pipelines for golden records; authored KPMG's \textbf{Data Governance Playbook} and presented it to \textbf{50+ enterprise clients}.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------- PROJECTS -----------
+\section{Selected Projects}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading{\textbf{Tarazoo --- Hack the North 2025 Winner} \href{https://tarazoo.shop}{\underline{[Live]}} $|$ \emph{React, FastAPI, Prophet/ARIMA, SCIP, Cloud Run}}{2025--2026}
+      \resumeItemListStart
+        \resumeItem{Co-built an AI inventory-optimization SaaS for Shopify merchants: backtested \textbf{Prophet/ARIMA} forecasts feed \textbf{SCIP} purchase-order generation over MOQ, case packs, lead times and budget; the win led to a \textbf{YC founder-dinner invite}.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading{\textbf{Codexa Voice} \href{https://github.com/Karanvir1729/codexa}{\underline{[Repo]}} $|$ \emph{Pipecat WebRTC, NVIDIA Nemotron/STT, Twilio, GCP}}{May 2026}
+      \resumeItemListStart
+        \resumeItem{Built a voice-first workbench for driving a coding agent by mic, phone or text --- planning skill $\rightarrow$ \textbf{human approval gate} $\rightarrow$ local Codex session with a parallel advisor; its phone supervisor ran $\sim$\textbf{2,400 agent sessions in one week}, auto-building full-stack apps.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading{\textbf{RacquetAI / RacketIQ} \href{https://github.com/Karanvir1729/RacquetAI}{\underline{[Repo]}} $|$ \emph{Expo/React Native, TypeScript, Python, Azure}}{Aug. 2026}
+      \resumeItemListStart
+        \resumeItem{Built an iOS-first app that records racquet-sport matches and scores them with \textbf{AI video analysis} on real footage --- \textbf{646 files, $\sim$48K lines} of TypeScript in \textbf{110 commits over 9 days}, released to TestFlight on Azure analysis infrastructure.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading{\textbf{Ninja Knife Dodge} \href{https://apps.apple.com/us/app/ninja-knife-dodge/id6739188629}{\underline{[App Store]}} $|$ \emph{Godot 4, GDScript, iOS}}{2026}
+      \resumeItemListStart
+        \resumeItem{Shipped a four-game offline arcade title (\textbf{v2.2 live on the App Store}) with a 50-level match-3 campaign and story mode.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------- SKILLS -----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt, parsep=0pt, topsep=1pt]
+  \item \small{
+    \textbf{Languages \& ML:} Python, TypeScript, Swift, SQL, C/C++, Java, Go · PyTorch, Hugging Face, scikit-learn, XGBoost, Prophet/ARIMA, OpenCV, RAG/embeddings, LLM APIs (OpenAI, Gemini, Claude, OpenRouter) \\
+    \textbf{Systems \& Cloud:} FastAPI, Flask, React, Vite, Expo/React Native, Stripe, Auth0/JWT · GCP (Cloud Run, Pub/Sub, BigQuery, Vertex AI), AWS, Azure, Vercel, Cloudflare D1, Postgres, Redis, Docker, Kubernetes \\
+    \textbf{Optimization \& Agents:} SCIP, CPLEX, Gurobi, Pyomo, MILP/MINLP · Claude Code, Codex CLI, MCP, multi-agent orchestration
+  }
+\end{itemize}
+
+%----------- EDUCATION -----------
+\section{Education \& Recognition}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt, parsep=0pt, topsep=1pt]
+  \item \small{
+    \textbf{University of Toronto} --- Honours BSc Computer Science Specialist, Mathematics minor, Apr. 2026 · \textbf{CGPA 3.7/4.0}, Dean's List · Coursework: Deep Learning (CSC413), ML (CSC311), Scalable Computing (CSC409), Security, OS, Networks. \\
+    \textbf{Awards:} Hack the North 2025 Winner (Shopify challenge) · YC founder-dinner invite (2025) · Halton Game Jam 2025 Winner · UofT Hacks 2023 Runner-up · DeerHacks 2022 Winner · DAMA CDMP Associate. \\
+    \textbf{AI-leveraged delivery} (third-party report, \emph{Paxel by Y Combinator}, Aug. 2026): \textbf{1,818 agent sessions / 491 h}, \textbf{332,827 lines shipped}, up to \textbf{7 concurrent agents}, \textbf{21-day} shipping streak.
+  }
+\end{itemize}
+
+\end{document}

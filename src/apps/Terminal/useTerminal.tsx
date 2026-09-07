@@ -2,6 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { resolvePath, listDir, readFile } from '../../utils/fs';
 import { useOSStore } from '../../store/useOSStore';
 import content from '../../data/content.json';
+import shiplog from '../../data/shiplog.json';
 
 interface TerminalLine {
     id: string;
@@ -47,7 +48,8 @@ export const useTerminal = () => {
                         <span className="text-yellow-400">cat &lt;file&gt;</span> <span>Read file</span>
                         <span className="text-yellow-400">clear</span> <span>Clear terminal</span>
                         <span className="text-yellow-400">whoami</span> <span>About user</span>
-                        <span className="text-yellow-400">open &lt;app&gt;</span> <span>Launch app (projects, about, resume)</span>
+                        <span className="text-yellow-400">open &lt;app&gt;</span> <span>Launch app (projects, about, shiplog)</span>
+                        <span className="text-yellow-400">shiplog</span> <span>A year of output, counted</span>
                         <span className="text-yellow-400">neofetch</span> <span>System info</span>
                     </div>
                 ));
@@ -103,6 +105,26 @@ export const useTerminal = () => {
 
             case 'whoami':
                 addToHistory('output', `${content.profile.name} - ${content.profile.headline}`);
+                break;
+
+            case 'stats':
+            case 'shiplog':
+                addToHistory('output', (
+                    <div className="space-y-2">
+                        <div className="text-yellow-400 font-bold">Ship Log — {shiplog.window}</div>
+                        {shiplog.hero.map(tile => (
+                            <div key={tile.id}>
+                                <span className="text-green-400 font-bold">{tile.value}</span>
+                                <span className="text-white/80"> {tile.label}</span>
+                                <div className="text-white/40 text-xs pl-2">{tile.sub}</div>
+                            </div>
+                        ))}
+                        <div className="text-white/50 text-xs pt-1">
+                            Run <span className="text-yellow-400">open shiplog</span> for the Paxel reports, monthly agent
+                            hours and the full shipping timeline.
+                        </div>
+                    </div>
+                ));
                 break;
 
             case 'neofetch':

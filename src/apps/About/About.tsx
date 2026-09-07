@@ -1,7 +1,20 @@
 import React from 'react';
 import content from '../../data/content.json';
 
+const A: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
+    <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-blue-400 hover:text-blue-300 transition-colors"
+    >
+        {children}
+    </a>
+);
+
 export const About: React.FC = () => {
+    const links = content.profile.links;
+
     return (
         <div className="h-full bg-[#1e1e2e] text-[#cdd6f4] p-8 overflow-auto custom-scrollbar flex flex-col gap-6 items-center text-center">
             <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-4xl font-bold text-white shadow-xl mb-4">
@@ -18,29 +31,43 @@ export const About: React.FC = () => {
 
             <div className="bg-white/5 rounded-xl p-6 max-w-2xl text-left border border-white/10 mt-4 space-y-4">
                 <p className="leading-relaxed text-white/70">
-                    I go by <strong className="text-white">Karan</strong> and am pursuing a Computer Science Specialist with a minor in Mathematics, graduating in April 2026, with a focus on building scalable, production-grade systems.
+                    I go by <strong className="text-white">Karan</strong>. I graduated from the University of Toronto in April 2026
+                    with an Honours BSc — Computer Science Specialist, minor in Mathematics — and I now build products full time.
                 </p>
                 <p className="leading-relaxed text-white/70">
-                    I spent 16 months at <strong className="text-white">IPPINKA</strong> (2024-2025), where I built and owned backend systems supporting thousands of SKUs, including a{' '}
-                    <a href="https://github.com/Karanvir1729/scip/blob/master/D__Build_PO__Technical_Documentation.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
-                        procurement optimization engine
-                    </a>{' '}
-                    using SCIP and mixed-integer optimization. I also worked at <strong className="text-white">KPMG</strong> for 4 months in 2023, developing AI and data governance prototypes.
+                    I'm the co-founder and founding engineer of <strong className="text-white">Daybot</strong> (
+                    <A href={links.daybot}>daybot.ca</A>), an AI store builder: a merchant describes a niche and Daybot
+                    generates a checkout-ready storefront with a supplier-backed catalog, Stripe checkout, SEO pages, custom
+                    domains, orders and payouts. Two of us built the whole thing — FastAPI, React, one Expo codebase shipping
+                    iOS and Android, and a Cloudflare D1 schema as the single source of truth. The{' '}
+                    <A href={links.appstore_daybot}>Daybot iOS app</A> went live on the App Store in August 2026.
                 </p>
                 <p className="leading-relaxed text-white/70">
-                    Outside of industry work, I've pursued research and project-based learning through hackathons and independent projects, including winning <strong className="text-white">Hack the North</strong> with{' '}
-                    <a href="https://tarazoo.shop" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
-                        tarazoo.shop
-                    </a>
-                    , releasing a{' '}
-                    <a href="https://karanvir1729.itch.io/tormented-by-lights" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
-                        24-hour game
-                    </a>
-                    , and authoring a{' '}
-                    <a href="https://github.com/Karanvir1729/MatriodResearch/blob/main/matroidReserchPaper.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
+                    Before that I spent 16 months at <strong className="text-white">IPPINKA</strong> as an ML engineer and
+                    e-commerce architect, running event-driven inventory sync across 5,000+ SKUs, demand forecasting that lifted
+                    inventory turnover 23%, semantic product search, and a{' '}
+                    <A href="https://github.com/Karanvir1729/scip/blob/master/D__Build_PO__Technical_Documentation.pdf">
+                        purchase-order optimizer
+                    </A>{' '}
+                    built on SCIP and CPLEX. Earlier, at <strong className="text-white">KPMG</strong>, I built LLM assistants for
+                    data-governance workflows and wrote the playbook I then presented to 50+ enterprise clients.
+                </p>
+                <p className="leading-relaxed text-white/70">
+                    On the side I ship a lot: <A href={links.tarazoo}>Tarazoo</A> won Hack the North 2025 and became a real
+                    inventory-optimization SaaS,{' '}
+                    <A href={links.appstore_ninja}>Ninja Knife Dodge</A> is a Godot arcade game on the App Store,{' '}
+                    <A href={links.racquetai}>RacquetAI</A> scores racquet-sport matches from video,{' '}
+                    <A href={links.kundli}>Kundli</A> is a rule-citing astrology engine, and{' '}
+                    <A href={links.codexa}>Codexa Voice</A> lets you drive a coding agent over a phone call. I've also written a{' '}
+                    <A href="https://github.com/Karanvir1729/MatriodResearch/blob/main/matroidReserchPaper.pdf">
                         research paper in matroid theory
-                    </a>
-                    .
+                    </A>{' '}
+                    and a draft paper on running a 27B-parameter model on a 4 GB Raspberry Pi.
+                </p>
+                <p className="leading-relaxed text-white/70">
+                    Most of that work is done alongside coding agents — I run several at once and treat the job as setting
+                    constraints, schemas and safety rails rather than typing every line. Open the{' '}
+                    <strong className="text-white">Ship Log</strong> app if you want the receipts.
                 </p>
             </div>
 
@@ -49,14 +76,15 @@ export const About: React.FC = () => {
                     <h3 className="font-bold text-white mb-2">Education</h3>
                     <p className="text-sm text-white/60">{content.education[0].school}</p>
                     <p className="text-sm text-white/60">{content.education[0].degree}</p>
-                    <p className="text-xs text-white/40 mt-1">{content.education[0].graduation}</p>
+                    <p className="text-xs text-white/40 mt-1">{content.education[0].graduation} · CGPA 3.7 · Dean's List</p>
                 </div>
                 <div className="bg-white/5 p-4 rounded-lg">
                     <h3 className="font-bold text-white mb-2">Contact</h3>
                     <p className="text-sm text-white/60">{content.profile.email}</p>
                     <div className="flex gap-4 justify-center mt-3">
-                        <a href={content.profile.links.github} target="_blank" className="hover:text-blue-400 transition-colors">GitHub</a>
-                        <a href={content.profile.links.linkedin} target="_blank" className="hover:text-blue-400 transition-colors">LinkedIn</a>
+                        <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">GitHub</a>
+                        <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">LinkedIn</a>
+                        <a href={links.daybot} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">Daybot</a>
                     </div>
                 </div>
             </div>

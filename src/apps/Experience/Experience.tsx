@@ -1,7 +1,7 @@
 // Experience File
 import React from 'react';
-import content from '../../data/content.json';
-import { Briefcase, Calendar } from 'lucide-react';
+import { experience, linkEntries, LINK_LABELS } from '../../data/portfolio';
+import { Briefcase, Calendar, ExternalLink } from 'lucide-react';
 
 export const Experience: React.FC = () => {
     return (
@@ -15,7 +15,7 @@ export const Experience: React.FC = () => {
                 <div className="absolute left-4 top-0 bottom-0 w-[2px] bg-white/10" />
 
                 <div className="space-y-8 pl-10 pr-2 pb-10">
-                    {content.experience.map((exp) => (
+                    {experience.map((exp) => (
                         <div key={exp.id} className="relative">
                             <div className="absolute -left-[2.1rem] top-1 w-4 h-4 rounded-full bg-blue-500 border-4 border-[#1e1e2e]" />
 
@@ -40,7 +40,6 @@ export const Experience: React.FC = () => {
                                             {b}
                                         </li>
                                     ))}
-                                // Ends the unordered list for this specific job entry.
                                 </ul>
 
                                 <div className="flex flex-wrap gap-2">
@@ -48,6 +47,22 @@ export const Experience: React.FC = () => {
                                         <span key={t} className="text-xs border border-white/10 px-2 py-1 rounded text-white/50">{t}</span>
                                     ))}
                                 </div>
+
+                                {linkEntries(exp.links).length > 0 && (
+                                    <div className="flex flex-wrap gap-4 mt-4 pt-3 border-t border-white/5">
+                                        {linkEntries(exp.links).map(([key, url]) => (
+                                            <a
+                                                key={key}
+                                                href={url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300 transition-colors"
+                                            >
+                                                <ExternalLink size={12} /> {LINK_LABELS[key]}
+                                            </a>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     ))}

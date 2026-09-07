@@ -1,37 +1,53 @@
 import React, { useState } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
-import content from '../../data/content.json';
+import { ExternalLink, Github, FileText } from 'lucide-react';
+import { projects } from '../../data/portfolio';
 import { motion } from 'framer-motion';
 
-export const Projects: React.FC = () => {
-    const projects = content.projects;
-    const [filter, setFilter] = useState('All');
+const FILTERS = ['All', 'Live', 'iOS', 'AI/ML', 'Optimization', 'Game'] as const;
 
-    // Extract unique tags/tech for filters if we want? simplified categories for now.
-    // Given PRD: "hackathon winners, game projects, automation, ML, optimization"
-    // We can infer categories or just use 'All'.
-    // Let's implement a simple search/filter.
+// Maps a filter chip to the tech/description terms that should match it.
+const FILTER_TERMS: Record<string, string[]> = {
+    iOS: ['ios', 'swift', 'expo', 'react native', 'godot', 'app store', 'testflight'],
+    'AI/ML': ['ml', 'pytorch', 'llm', 'ai', 'computer vision', 'opencv', 'rag', 'nemotron', 'scikit', 'reinforcement', 'codet5', 'plbart', 'hugging face'],
+    Optimization: ['scip', 'cplex', 'pyomo', 'optimization', 'alpha-beta', 'prophet', 'milp'],
+    Game: ['godot', 'game design', 'gdscript'],
+};
+
+export const Projects: React.FC = () => {
+    const [filter, setFilter] = useState<string>('All');
+
+    const matches = (project: (typeof projects)[number]) => {
+        if (filter === 'All') return true;
+        if (filter === 'Live') return Boolean(project.links.demo);
+        const terms = FILTER_TERMS[filter] ?? [filter.toLowerCase()];
+        const haystack = [...project.tech, project.description].join(' ').toLowerCase();
+        return terms.some((term) => haystack.includes(term));
+    };
+
+    const visible = projects.filter(matches);
 
     return (
         <div className="h-full bg-[#1e1e2e] text-[#cdd6f4] flex flex-col p-6 overflow-hidden">
-            <h1 className="text-2xl font-bold mb-4">Projects</h1>
+            <div className="flex items-baseline gap-3 mb-4">
+                <h1 className="text-2xl font-bold">Projects</h1>
+                <span className="text-xs text-white/40">Newest first · {projects.length} shipped</span>
+            </div>
 
             <div className="flex gap-2 mb-6 overflow-x-auto pb-2 custom-scrollbar">
-                {['All', 'Python', 'React', 'Optimization', 'Game'].map(f => (
+                {FILTERS.map(f => (
                     <button
                         key={f}
                         onClick={() => setFilter(f)}
-                        className={`px-3 py-1 rounded-full text-sm border transition-colors ${filter === f ? 'bg-blue-500 border-blue-500 text-white' : 'border-white/20 hover:bg-white/10'}`}
+                        className={`px-3 py-1 rounded-full text-sm border transition-colors whitespace-nowrap ${filter === f ? 'bg-blue-500 border-blue-500 text-white' : 'border-white/20 hover:bg-white/10'}`}
                     >
                         {f}
                     </button>
                 ))}
-            // Ends the grid layout container for project cards
             </div>
 
             <div className="flex-1 overflow-auto custom-scrollbar">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {projects.filter(p => filter === 'All' || p.tech.some(t => t.includes(filter)) || p.description.toLowerCase().includes(filter.toLowerCase())).map((p) => (
+                    {visible.map((p) => (
                         <motion.div
                             // Ensures proper list rendering and state stability for Framer Motion.
                             key={p.id}
@@ -40,8 +56,15 @@ export const Projects: React.FC = () => {
                             className="bg-white/5 border border-white/10 rounded-xl p-5 flex flex-col gap-4 hover:border-white/20 transition-colors"
                         >
                             <div>
-                                <h3 className="text-xl font-bold text-blue-400 mb-1">{p.title}</h3>
-                                <p className="text-sm text-white/60 line-clamp-3">{p.description}</p>
+                                <div className="flex items-start justify-between gap-2 mb-1">
+                                    <h3 className="text-xl font-bold text-blue-400">{p.title}</h3>
+                                </div>
+                                {p.highlight && (
+                                    <span className="inline-block text-[11px] bg-blue-500/15 text-blue-300 border border-blue-400/20 px-2 py-0.5 rounded-full mb-2">
+                                        {p.highlight}
+                                    </span>
+                                )}
+                                <p className="text-sm text-white/60 line-clamp-4">{p.description}</p>
                             </div>
 
                             <div className="flex flex-wrap gap-2 mt-auto">
@@ -61,8 +84,13 @@ export const Projects: React.FC = () => {
                                         <ExternalLink size={14} /> Live
                                     </a>
                                 )}
-                                {(!p.links.repo && !p.links.demo) && (
-                                    <span className="text-xs text-white/30 italic">Not public yet</span>
+                                {p.links.docs && (
+                                    <a href={p.links.docs} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-xs hover:text-white transition-colors">
+                                        <FileText size={14} /> Docs
+                                    </a>
+                                )}
+                                {!p.links.repo && !p.links.demo && !p.links.docs && (
+                                    <span className="text-xs text-white/30 italic">{p.status ?? 'No public link'}</span>
                                 )}
                             </div>
                         </motion.div>
