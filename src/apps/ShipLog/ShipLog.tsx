@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Lock, Quote, Rocket } from 'lucide-react';
+import { ExternalLink, Lock, Quote, Rocket, Youtube } from 'lucide-react';
 import shiplog from '../../data/shiplog.json';
 
 interface HeroLink {
@@ -43,6 +43,7 @@ interface TimelineEntry {
 }
 
 const heroTiles: HeroTile[] = shiplog.hero;
+const feature = shiplog.feature;
 const paxelReports: PaxelReport[] = shiplog.paxel.reports;
 const months: MonthEntry[] = shiplog.agentHours.months;
 const timeline: TimelineEntry[] = shiplog.timeline;
@@ -74,8 +75,8 @@ export const ShipLog: React.FC = () => {
                 <p className="text-sm text-white/60 max-w-3xl leading-relaxed">{shiplog.intro}</p>
             </header>
 
-            {/* Hero tiles */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {/* Hero tiles: auto-fit tracks so they wrap on the window width, not the viewport */}
+            <div className="grid gap-4 items-start" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))' }}>
                 {heroTiles.map((tile, i) => (
                     <motion.div
                         key={tile.id}
@@ -107,6 +108,34 @@ export const ShipLog: React.FC = () => {
                     </motion.div>
                 ))}
             </div>
+
+            {/* As seen on YouTube */}
+            <a
+                href={feature.url}
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-col sm:flex-row gap-4 bg-white/5 border border-white/10 rounded-xl p-4 hover:border-white/20 transition-colors group"
+            >
+                <img
+                    src={feature.thumbnail}
+                    alt=""
+                    loading="lazy"
+                    className="w-full sm:w-48 flex-shrink-0 aspect-video object-cover rounded-lg border border-white/10"
+                />
+                <div className="min-w-0 space-y-1">
+                    <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-red-400/80">
+                        <Youtube size={13} /> {feature.kicker}
+                    </span>
+                    <h3 className="font-semibold text-white group-hover:text-blue-300 transition-colors">
+                        {feature.title}
+                    </h3>
+                    <p className="text-xs text-white/40">{feature.channel}</p>
+                    <p className="text-sm text-white/60 leading-relaxed">{feature.blurb}</p>
+                    <span className="inline-flex items-center gap-1 text-xs text-blue-400 pt-1">
+                        <ExternalLink size={12} /> Watch the review
+                    </span>
+                </div>
+            </a>
 
             {/* Paxel */}
             <Section title={shiplog.paxel.title} note={shiplog.paxel.blurb}>
@@ -165,7 +194,7 @@ export const ShipLog: React.FC = () => {
                         >
                             <Quote size={14} className="text-blue-400/60" />
                             <p className="text-sm text-white/75 italic leading-relaxed">{quote.text}</p>
-                            <footer className="text-xs text-white/35">— {quote.source}</footer>
+                            <footer className="text-xs text-white/35">{quote.source}</footer>
                         </blockquote>
                     ))}
                 </div>

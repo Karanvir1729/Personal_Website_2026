@@ -66,22 +66,30 @@ export const Window: React.FC<WindowProps> = ({ window }) => {
 
     if (window.isMinimized) return null;
 
+    // Width/height live in `style`, not in `animate`, so the frame has its final
+    // size on the very first painted frame. Animating them made the content lay
+    // out at full viewport width for a moment before snapping into the window.
+    const frameWidth = isFullscreen ? '100%' : size.width;
+    const frameHeight = isFullscreen ? (isMobile ? 'calc(100% - 48px)' : '100%') : size.height;
+    const frameX = isFullscreen ? 0 : window.position?.x ?? 0;
+    const frameY = isFullscreen ? 0 : window.position?.y ?? 0;
+
     return (
         <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
+            initial={{ scale: 0.96, opacity: 0, x: frameX, y: frameY }}
             animate={{
                 scale: 1,
                 opacity: 1,
-                width: isFullscreen ? '100%' : size.width,
-                height: isFullscreen ? (isMobile ? 'calc(100% - 48px)' : '100%') : size.height,
-                x: isFullscreen ? 0 : window.position?.x,
-                y: isFullscreen ? 0 : window.position?.y,
+                x: frameX,
+                y: frameY,
             }}
-            exit={{ scale: 0.95, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            exit={{ scale: 0.96, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 400, damping: 32 }}
             style={{
                 position: 'absolute',
                 zIndex: window.zIndex,
+                width: frameWidth,
+                height: frameHeight,
             }}
             drag={!isFullscreen}
             dragListener={false}

@@ -27,6 +27,42 @@ interface OSState {
     focusWindow: (id: string) => void;
 }
 
+/** Height of the taskbar strip at the bottom of the desktop. */
+const TASKBAR_HEIGHT = 48;
+/** Breathing room kept between a window and the edge of the viewport. */
+const VIEWPORT_MARGIN = 16;
+const MIN_WIDTH = 320;
+const MIN_HEIGHT = 240;
+
+/**
+ * Fits a requested window size inside the current viewport and centres it,
+ * cascading slightly for each window already open so they do not stack exactly.
+ * Guarantees x/y >= 0 and that the window never extends past the taskbar.
+ */
+export const fitWindow = (
+    requested: { width: number; height: number },
+    openCount: number
+): { size: { width: number; height: number }; position: { x: number; y: number } } => {
+    const viewportWidth = typeof window === 'undefined' ? 1280 : window.innerWidth;
+    const viewportHeight = typeof window === 'undefined' ? 800 : window.innerHeight;
+
+    const availableWidth = viewportWidth - VIEWPORT_MARGIN * 2;
+    const availableHeight = viewportHeight - TASKBAR_HEIGHT - VIEWPORT_MARGIN * 2;
+
+    const width = Math.max(Math.min(requested.width, availableWidth), Math.min(MIN_WIDTH, availableWidth));
+    const height = Math.max(Math.min(requested.height, availableHeight), Math.min(MIN_HEIGHT, availableHeight));
+
+    // Cascade a little so consecutive windows stay distinguishable, then clamp.
+    const cascade = Math.min(openCount, 5) * 24;
+    const maxX = Math.max(0, viewportWidth - width);
+    const maxY = Math.max(0, viewportHeight - TASKBAR_HEIGHT - height);
+
+    const x = Math.min(Math.max(0, Math.round((viewportWidth - width) / 2) + cascade), maxX);
+    const y = Math.min(Math.max(0, Math.round((viewportHeight - TASKBAR_HEIGHT - height) / 2) + cascade), maxY);
+
+    return { size: { width: Math.round(width), height: Math.round(height) }, position: { x, y } };
+};
+
 export const useOSStore = create<OSState>((set, get) => ({
     windows: [],
     activeWindowId: null,
@@ -45,6 +81,8 @@ export const useOSStore = create<OSState>((set, get) => ({
         }
 
         const id = appId; // Use appId as the unique ID for the window
+        // Always centre and clamp to the viewport so nothing opens off-screen.
+        const { size, position } = fitWindow(options.size || { width: 600, height: 400 }, windows.length);
         const newWindow: WindowState = {
             id,
             appId,
@@ -54,9 +92,9 @@ export const useOSStore = create<OSState>((set, get) => ({
             isMinimized: false,
             isMaximized: false,
             zIndex: nextZIndex + 1,
-            position: options.position || { x: 50 + windows.length * 20, y: 50 + windows.length * 20 },
-            size: options.size || { width: 600, height: 400 },
             ...options,
+            position,
+            size,
         };
 
         set({

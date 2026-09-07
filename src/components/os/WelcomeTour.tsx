@@ -27,7 +27,7 @@ const tourSteps: TourStep[] = [
     },
     {
         title: "Ship Log",
-        description: "Want the receipts? Ship Log counts a year of output — App Store releases, Paxel reports from Y Combinator, agent hours by month, and a month-by-month shipping timeline.",
+        description: "Want the receipts? Ship Log counts a year of output: Daybot traction, App Store releases, Paxel reports from Y Combinator, agent hours by month, and a month-by-month shipping timeline.",
         icon: <BarChart3 className="w-8 h-8" />,
         highlight: "shiplog",
     },
@@ -39,7 +39,7 @@ const tourSteps: TourStep[] = [
     },
     {
         title: "Mini Games",
-        description: "Take a break with Bug Hunt, Typing Rush, or Inventory Optimizer — because work should be fun!",
+        description: "Take a break with Bug Hunt, Typing Rush, or Inventory Optimizer, because work should be fun.",
         icon: <Gamepad2 className="w-8 h-8" />,
         highlight: "games",
     },

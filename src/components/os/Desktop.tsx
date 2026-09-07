@@ -21,8 +21,8 @@ export const Desktop = () => {
             useOSStore.getState().launchApp('welcome', apps.welcome.component, {
                 title: apps.welcome.title,
                 icon: apps.welcome.icon,
+                // The store centres and clamps the window to the viewport.
                 size: { width: apps.welcome.width || 900, height: apps.welcome.height || 700 },
-                position: { x: window.innerWidth / 2 - 450, y: window.innerHeight / 2 - 350 }
             });
             sessionStorage.setItem('hasVisited', 'true');
         }
@@ -86,8 +86,8 @@ export const Desktop = () => {
                 </div>
             </div>
 
-            {/* Branding Footer - hidden on mobile */}
-            <div className="absolute bottom-12 right-4 z-0 text-right pointer-events-none hidden sm:block">
+            {/* Branding Footer - hidden on mobile; centred so it never sits under the widget column */}
+            <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-0 text-center pointer-events-none hidden sm:block">
                 <div className="text-white/30 text-sm font-light">
                     Designed & Built by <span className="font-medium text-white/50">Karanvir Khanna</span>
                 </div>

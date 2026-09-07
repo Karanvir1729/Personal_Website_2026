@@ -3,10 +3,11 @@ import { ExternalLink, Github, FileText } from 'lucide-react';
 import { projects } from '../../data/portfolio';
 import { motion } from 'framer-motion';
 
-const FILTERS = ['All', 'Live', 'iOS', 'AI/ML', 'Optimization', 'Game'] as const;
+const FILTERS = ['All', 'Live', 'ChatGPT Apps', 'iOS', 'AI/ML', 'Optimization', 'Game'] as const;
 
 // Maps a filter chip to the tech/description terms that should match it.
 const FILTER_TERMS: Record<string, string[]> = {
+    'ChatGPT Apps': ['chatgpt app'],
     iOS: ['ios', 'swift', 'expo', 'react native', 'godot', 'app store', 'testflight'],
     'AI/ML': ['ml', 'pytorch', 'llm', 'ai', 'computer vision', 'opencv', 'rag', 'nemotron', 'scikit', 'reinforcement', 'codet5', 'plbart', 'hugging face'],
     Optimization: ['scip', 'cplex', 'pyomo', 'optimization', 'alpha-beta', 'prophet', 'milp'],
@@ -45,26 +46,32 @@ export const Projects: React.FC = () => {
                 ))}
             </div>
 
-            <div className="flex-1 overflow-auto custom-scrollbar">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="flex-1 overflow-auto custom-scrollbar pr-1">
+                {/* auto-fit tracks respond to the window width, not the viewport;
+                    items-start lets each card size to its own content. */}
+                <div
+                    className="grid gap-5 items-start pb-2"
+                    style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}
+                >
+
                     {visible.map((p) => (
                         <motion.div
                             // Ensures proper list rendering and state stability for Framer Motion.
                             key={p.id}
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="bg-white/5 border border-white/10 rounded-xl p-5 flex flex-col gap-4 hover:border-white/20 transition-colors"
+                            className="bg-white/5 border border-white/10 rounded-xl p-5 flex flex-col gap-4 hover:border-white/20 transition-colors min-w-0"
                         >
-                            <div>
+                            <div className="min-w-0">
                                 <div className="flex items-start justify-between gap-2 mb-1">
-                                    <h3 className="text-xl font-bold text-blue-400">{p.title}</h3>
+                                    <h3 className="text-lg font-bold text-blue-400 break-words">{p.title}</h3>
                                 </div>
                                 {p.highlight && (
                                     <span className="inline-block text-[11px] bg-blue-500/15 text-blue-300 border border-blue-400/20 px-2 py-0.5 rounded-full mb-2">
                                         {p.highlight}
                                     </span>
                                 )}
-                                <p className="text-sm text-white/60 line-clamp-4">{p.description}</p>
+                                <p className="text-sm text-white/60 leading-relaxed">{p.description}</p>
                             </div>
 
                             <div className="flex flex-wrap gap-2 mt-auto">

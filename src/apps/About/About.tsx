@@ -32,15 +32,26 @@ export const About: React.FC = () => {
             <div className="bg-white/5 rounded-xl p-6 max-w-2xl text-left border border-white/10 mt-4 space-y-4">
                 <p className="leading-relaxed text-white/70">
                     I go by <strong className="text-white">Karan</strong>. I graduated from the University of Toronto in April 2026
-                    with an Honours BSc — Computer Science Specialist, minor in Mathematics — and I now build products full time.
+                    with an Honours BSc, Computer Science Specialist with a minor in Mathematics, and I now build products full
+                    time.
                 </p>
                 <p className="leading-relaxed text-white/70">
                     I'm the co-founder and founding engineer of <strong className="text-white">Daybot</strong> (
-                    <A href={links.daybot}>daybot.ca</A>), an AI store builder: a merchant describes a niche and Daybot
-                    generates a checkout-ready storefront with a supplier-backed catalog, Stripe checkout, SEO pages, custom
-                    domains, orders and payouts. Two of us built the whole thing — FastAPI, React, one Expo codebase shipping
-                    iOS and Android, and a Cloudflare D1 schema as the single source of truth. The{' '}
+                    <A href={links.daybot_company}>daybotai.com</A>, <A href={links.daybot}>daybot.ca</A>), an AI store
+                    builder: a merchant describes a niche and Daybot generates a checkout-ready storefront with a
+                    supplier-backed catalog, Stripe checkout, SEO pages, custom domains, orders and payouts. I started it with
+                    my brother Mehar Khanna and we have both been on it full time since May 2026. I own the architecture,
+                    commerce logic, integrations, analytics, deployment and customer feedback: FastAPI, React, one Expo
+                    codebase shipping iOS and Android, and a Cloudflare D1 schema as the single source of truth. The{' '}
                     <A href={links.appstore_daybot}>Daybot iOS app</A> went live on the App Store in August 2026.
+                </p>
+                <p className="leading-relaxed text-white/70">
+                    In its first two months Daybot had 124 users launch 154 stores, and it has done US$7K+ in revenue so far,
+                    all organic with nothing spent on paid acquisition. That includes a US$2.1K enterprise implementation for
+                    the YouTuber Franklin AI, who then{' '}
+                    <A href={links.daybot_review}>reviewed Daybot on YouTube</A>, and Polar Parts, a store Daybot generated
+                    that has since sold US$1.6K+ of product. Along the way: diligence with N49P, a PearX sync with Pear VC, and
+                    an invitation to Entrepreneur First Selection Day in San Francisco in August 2026.
                 </p>
                 <p className="leading-relaxed text-white/70">
                     Before that I spent 16 months at <strong className="text-white">IPPINKA</strong> as an ML engineer and
@@ -56,8 +67,7 @@ export const About: React.FC = () => {
                     On the side I ship a lot: <A href={links.tarazoo}>Tarazoo</A> won Hack the North 2025 and became a real
                     inventory-optimization SaaS,{' '}
                     <A href={links.appstore_ninja}>Ninja Knife Dodge</A> is a Godot arcade game on the App Store,{' '}
-                    <A href={links.racquetai}>RacquetAI</A> scores racquet-sport matches from video,{' '}
-                    <A href={links.kundli}>Kundli</A> is a rule-citing astrology engine, and{' '}
+                    <A href={links.racquetai}>RacquetAI</A> scores racquet-sport matches from video, and{' '}
                     <A href={links.codexa}>Codexa Voice</A> lets you drive a coding agent over a phone call. I've also written a{' '}
                     <A href="https://github.com/Karanvir1729/MatriodResearch/blob/main/matroidReserchPaper.pdf">
                         research paper in matroid theory
@@ -65,13 +75,16 @@ export const About: React.FC = () => {
                     and a draft paper on running a 27B-parameter model on a 4 GB Raspberry Pi.
                 </p>
                 <p className="leading-relaxed text-white/70">
-                    Most of that work is done alongside coding agents — I run several at once and treat the job as setting
+                    Most of that work is done alongside coding agents: I run several at once and treat the job as setting
                     constraints, schemas and safety rails rather than typing every line. Open the{' '}
                     <strong className="text-white">Ship Log</strong> app if you want the receipts.
                 </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-2xl mt-4">
+            <div
+                className="grid gap-4 w-full max-w-2xl mt-4"
+                style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))' }}
+            >
                 <div className="bg-white/5 p-4 rounded-lg">
                     <h3 className="font-bold text-white mb-2">Education</h3>
                     <p className="text-sm text-white/60">{content.education[0].school}</p>

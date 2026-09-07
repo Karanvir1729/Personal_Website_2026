@@ -111,7 +111,7 @@ export const useTerminal = () => {
             case 'shiplog':
                 addToHistory('output', (
                     <div className="space-y-2">
-                        <div className="text-yellow-400 font-bold">Ship Log — {shiplog.window}</div>
+                        <div className="text-yellow-400 font-bold">Ship Log, {shiplog.window}</div>
                         {shiplog.hero.map(tile => (
                             <div key={tile.id}>
                                 <span className="text-green-400 font-bold">{tile.value}</span>

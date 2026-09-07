@@ -21,12 +21,12 @@ const renderLinks = (links: LinkMap): string[] => {
     return ['', 'Links:', ...entries.map(([key, url]) => `  ${LINK_LABELS[key]}: ${url}`)];
 };
 
-// experience/ — one text file per role, generated from content.json
+// experience/: one text file per role, generated from content.json
 const buildExperienceDir = (): { [key: string]: FSNode } => {
     const children: { [key: string]: FSNode } = {};
     experience.forEach((exp) => {
         const lines = [
-            `${exp.role} — ${exp.company}`,
+            `${exp.role}, ${exp.company}`,
             exp.duration,
             '',
             exp.description,
@@ -41,7 +41,7 @@ const buildExperienceDir = (): { [key: string]: FSNode } => {
     return children;
 };
 
-// projects/ — one text file per project, generated from content.json
+// projects/: one text file per project, generated from content.json
 const buildProjectsDir = (): { [key: string]: FSNode } => {
     const children: { [key: string]: FSNode } = {};
     projects.forEach((project) => {

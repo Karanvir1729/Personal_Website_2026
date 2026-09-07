@@ -9,6 +9,7 @@ export interface LinkMap {
     paper?: string;
     site?: string;
     appstore?: string;
+    video?: string;
 }
 
 export interface ProjectEntry {
@@ -47,6 +48,7 @@ export const LINK_LABELS: Record<keyof LinkMap, string> = {
     paper: 'Paper',
     site: 'Website',
     appstore: 'App Store',
+    video: 'YouTube review',
 };
 
 export const linkEntries = (links: LinkMap): Array<[keyof LinkMap, string]> =>

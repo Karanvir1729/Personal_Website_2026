@@ -112,8 +112,8 @@ export const apps: Record<string, App> = {
         title: 'Welcome',
         icon: <Sparkles size={24} />,
         component: <Welcome />,
-        width: 900,
-        height: 700,
+        width: 880,
+        height: 780,
     },
 };
 

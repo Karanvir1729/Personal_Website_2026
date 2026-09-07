@@ -1,7 +1,7 @@
 {
     "generatedOn": "2026-09-07",
-    "window": "Sep 2025 – Sep 2026",
-    "intro": "A year of output, counted rather than claimed. Everything below is either a public artefact you can open, a figure taken verbatim from a Paxel report, or a number computed from local agent transcripts — labelled as an estimate where it is one.",
+    "window": "Sep 2025 to Sep 2026",
+    "intro": "A year of output, counted rather than claimed. Everything below is either a public artefact you can open, a figure taken verbatim from a Paxel report, or a number computed from local agent transcripts, labelled as an estimate where it is one.",
     "hero": [
         {
             "id": "app-store",
@@ -9,19 +9,30 @@
             "label": "apps live on the iOS App Store",
             "sub": "Daybot (Aug 2026) and Ninja Knife Dodge (v2.2, Aug 2026)",
             "links": [
-                { "label": "Daybot", "url": "https://apps.apple.com/us/app/daybot/id6795830062" },
-                { "label": "Ninja Knife Dodge", "url": "https://apps.apple.com/us/app/ninja-knife-dodge/id6739188629" }
+                {
+                    "label": "Daybot",
+                    "url": "https://apps.apple.com/us/app/daybot/id6795830062"
+                },
+                {
+                    "label": "Ninja Knife Dodge",
+                    "url": "https://apps.apple.com/us/app/ninja-knife-dodge/id6739188629"
+                }
             ]
         },
         {
-            "id": "web-products",
-            "value": "3",
-            "label": "live web products",
-            "sub": "An AI store builder, an inventory-optimization SaaS and an explainable astrology engine",
+            "id": "daybot-traction",
+            "value": "US$7K+",
+            "label": "Daybot revenue to date",
+            "sub": "154 stores launched by 124 users in two months, all organic with $0 paid acquisition",
             "links": [
-                { "label": "daybot.ca", "url": "https://daybot.ca" },
-                { "label": "tarazoo.shop", "url": "https://tarazoo.shop" },
-                { "label": "kundli-six.vercel.app", "url": "https://kundli-six.vercel.app" }
+                {
+                    "label": "daybot.ca",
+                    "url": "https://daybot.ca"
+                },
+                {
+                    "label": "Franklin AI review",
+                    "url": "https://www.youtube.com/watch?v=fQz_HzrgJtA"
+                }
             ]
         },
         {
@@ -42,10 +53,18 @@
             "id": "paxel-peak",
             "value": "1,818",
             "label": "sessions / 491 h in one Paxel upload",
-            "sub": "Report #42, 24 Aug 2026 — 332,827 lines shipped",
+            "sub": "Report #42, 24 Aug 2026: 332,827 lines shipped",
             "links": []
         }
     ],
+    "feature": {
+        "kicker": "As seen on YouTube",
+        "title": "I Typed One Word Into This AI and It Built the Entire Store | DaybotAI.com",
+        "channel": "Franklin AI",
+        "blurb": "Franklin AI commissioned a US$2.1K enterprise implementation of Daybot, then reviewed the product on his channel.",
+        "url": "https://www.youtube.com/watch?v=fQz_HzrgJtA",
+        "thumbnail": "https://img.youtube.com/vi/fQz_HzrgJtA/hqdefault.jpg"
+    },
     "paxel": {
         "title": "Paxel by Y Combinator",
         "blurb": "Paxel is a Y Combinator tool that reads raw coding-agent session logs (Claude Code, Codex, Cursor) and reports back on what was actually built. These are five of the nineteen reports run on Karan's own sessions.",
@@ -58,12 +77,30 @@
                 "url": "https://paxel.ycombinator.com/results/ehmaynfu/v3",
                 "visibility": "public",
                 "stats": [
-                    { "label": "sessions", "value": "390" },
-                    { "label": "hours", "value": "529" },
-                    { "label": "lines shipped", "value": "150,978" },
-                    { "label": "commits", "value": "749" },
-                    { "label": "agents at once", "value": "7" },
-                    { "label": "shipping streak", "value": "21 days" }
+                    {
+                        "label": "sessions",
+                        "value": "390"
+                    },
+                    {
+                        "label": "hours",
+                        "value": "529"
+                    },
+                    {
+                        "label": "lines shipped",
+                        "value": "150,978"
+                    },
+                    {
+                        "label": "commits",
+                        "value": "749"
+                    },
+                    {
+                        "label": "agents at once",
+                        "value": "7"
+                    },
+                    {
+                        "label": "shipping streak",
+                        "value": "21 days"
+                    }
                 ]
             },
             {
@@ -73,11 +110,26 @@
                 "url": "https://paxel.ycombinator.com/results/slodzsk2/v3",
                 "visibility": "public",
                 "stats": [
-                    { "label": "lines shipped", "value": "93,160" },
-                    { "label": "commits", "value": "510" },
-                    { "label": "pull requests", "value": "38" },
-                    { "label": "hours", "value": "31" },
-                    { "label": "plan-first", "value": "62%" }
+                    {
+                        "label": "lines shipped",
+                        "value": "93,160"
+                    },
+                    {
+                        "label": "commits",
+                        "value": "510"
+                    },
+                    {
+                        "label": "pull requests",
+                        "value": "38"
+                    },
+                    {
+                        "label": "hours",
+                        "value": "31"
+                    },
+                    {
+                        "label": "plan-first",
+                        "value": "62%"
+                    }
                 ]
             },
             {
@@ -87,11 +139,26 @@
                 "url": "",
                 "visibility": "private",
                 "stats": [
-                    { "label": "lines shipped", "value": "133,098" },
-                    { "label": "commits", "value": "568" },
-                    { "label": "hours", "value": "122" },
-                    { "label": "shipping streak", "value": "20 days" },
-                    { "label": "features / fixes", "value": "64 / 96" }
+                    {
+                        "label": "lines shipped",
+                        "value": "133,098"
+                    },
+                    {
+                        "label": "commits",
+                        "value": "568"
+                    },
+                    {
+                        "label": "hours",
+                        "value": "122"
+                    },
+                    {
+                        "label": "shipping streak",
+                        "value": "20 days"
+                    },
+                    {
+                        "label": "features / fixes",
+                        "value": "64 / 96"
+                    }
                 ]
             },
             {
@@ -101,11 +168,26 @@
                 "url": "",
                 "visibility": "private",
                 "stats": [
-                    { "label": "sessions", "value": "1,818" },
-                    { "label": "hours", "value": "491" },
-                    { "label": "lines shipped", "value": "332,827" },
-                    { "label": "agents at once", "value": "7" },
-                    { "label": "plan-first", "value": "59%" }
+                    {
+                        "label": "sessions",
+                        "value": "1,818"
+                    },
+                    {
+                        "label": "hours",
+                        "value": "491"
+                    },
+                    {
+                        "label": "lines shipped",
+                        "value": "332,827"
+                    },
+                    {
+                        "label": "agents at once",
+                        "value": "7"
+                    },
+                    {
+                        "label": "plan-first",
+                        "value": "59%"
+                    }
                 ]
             },
             {
@@ -115,11 +197,26 @@
                 "url": "",
                 "visibility": "private",
                 "stats": [
-                    { "label": "lines shipped", "value": "295,567" },
-                    { "label": "commits", "value": "110" },
-                    { "label": "built in", "value": "9 days" },
-                    { "label": "hours", "value": "74" },
-                    { "label": "features / fixes", "value": "41 / 27" }
+                    {
+                        "label": "lines shipped",
+                        "value": "295,567"
+                    },
+                    {
+                        "label": "commits",
+                        "value": "110"
+                    },
+                    {
+                        "label": "built in",
+                        "value": "9 days"
+                    },
+                    {
+                        "label": "hours",
+                        "value": "74"
+                    },
+                    {
+                        "label": "features / fixes",
+                        "value": "41 / 27"
+                    }
                 ]
             }
         ],
@@ -139,13 +236,35 @@
         "note": "Estimated from local Codex, Claude Code and Antigravity transcript timestamps, capped at 16 h per session. September is month-to-date.",
         "unit": "h",
         "months": [
-            { "month": "Mar", "hours": 133 },
-            { "month": "Apr", "hours": 244 },
-            { "month": "May", "hours": 202 },
-            { "month": "Jun", "hours": 188 },
-            { "month": "Jul", "hours": 113 },
-            { "month": "Aug", "hours": 365 },
-            { "month": "Sep", "hours": 92, "partial": true }
+            {
+                "month": "Mar",
+                "hours": 133
+            },
+            {
+                "month": "Apr",
+                "hours": 244
+            },
+            {
+                "month": "May",
+                "hours": 202
+            },
+            {
+                "month": "Jun",
+                "hours": 188
+            },
+            {
+                "month": "Jul",
+                "hours": 113
+            },
+            {
+                "month": "Aug",
+                "hours": 365
+            },
+            {
+                "month": "Sep",
+                "hours": 92,
+                "partial": true
+            }
         ]
     },
     "timeline": [
@@ -160,7 +279,7 @@
             "detail": "Scraper covering 1,000+ Canadian home-service providers."
         },
         {
-            "period": "Nov – Dec 2025",
+            "period": "Nov to Dec 2025",
             "title": "Models and boilerplates",
             "detail": "Fine-tunes CodeT5 and PLBART into a Python→Java translator hitting a 78% compilation rate, publishes 24+ from-scratch model implementations, and builds StreamerMarket with escrow and a double-entry ledger."
         },
@@ -186,13 +305,13 @@
         },
         {
             "period": "May 2026",
-            "title": "Codexa Voice",
-            "detail": "Voice-first Codex workbench built for a voice-agent hackathon. Its Codex Phone Supervisor orchestrates roughly 2,400 Codex sessions in a single week, auto-building full-stack apps from phone calls."
+            "title": "Daybot goes full time",
+            "detail": "Both founders go full time on Daybot. Karan also builds Codexa Voice, a voice-first Codex workbench for a voice-agent hackathon, whose Codex Phone Supervisor orchestrates roughly 2,400 Codex sessions in a single week."
         },
         {
             "period": "Jun 2026",
-            "title": "320 commits in one month",
-            "detail": "Daybot's heaviest build month. Polar Parts, a store Daybot generated end to end, takes CA$600 in its first week."
+            "title": "320 commits and first enterprise revenue",
+            "detail": "Daybot's heaviest build month. The YouTuber Franklin AI commissions a US$2.1K enterprise implementation and reviews Daybot on his channel, and Polar Parts, a store Daybot generated end to end, takes its first CA$600 in a week."
         },
         {
             "period": "Jul 2026",
@@ -201,8 +320,8 @@
         },
         {
             "period": "Aug 2026",
-            "title": "Two App Store releases",
-            "detail": "Daybot goes live on the App Store on 3 Aug and Ninja Knife Dodge v2.2 on 13 Aug. RacquetAI is built in 9 days and pushed to TestFlight, Kundli and the six-PoC CMIF portfolio land, and a PearX R1 sync with Pear VC happens on 14 Aug."
+            "title": "Two App Store releases and EF Selection Day",
+            "detail": "Daybot goes live on the App Store on 3 Aug and Ninja Knife Dodge v2.2 on 13 Aug. RacquetAI is built in 9 days and pushed to TestFlight, the six-PoC CMIF portfolio lands, a PearX sync with Pear VC happens on 14 Aug, and both founders are invited to Entrepreneur First Selection Day in San Francisco on 27 to 28 Aug."
         },
         {
             "period": "Sep 2026",
