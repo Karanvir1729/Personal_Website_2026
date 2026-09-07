@@ -36,7 +36,7 @@ export const About: React.FC = () => {
                     time.
                 </p>
                 <p className="leading-relaxed text-white/70">
-                    I'm the co-founder and founding engineer of <strong className="text-white">Daybot</strong> (
+                    I'm the co-founder and CEO of <strong className="text-white">Daybot</strong> (
                     <A href={links.daybot_company}>daybotai.com</A>, <A href={links.daybot}>daybot.ca</A>), an AI store
                     builder: a merchant describes a niche and Daybot generates a checkout-ready storefront with a
                     supplier-backed catalog, Stripe checkout, SEO pages, custom domains, orders and payouts. I started it with

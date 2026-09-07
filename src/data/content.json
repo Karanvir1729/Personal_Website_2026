@@ -1,7 +1,7 @@
 {
     "profile": {
         "name": "Karanvir (Karan) Khanna",
-        "headline": "Co-founder @ Daybot · Software Engineer · UofT CS '26",
+        "headline": "Co-founder & CEO @ Daybot · Software Engineer · UofT CS '26",
         "email": "karanvir.khanna@mail.utoronto.ca",
         "links": {
             "github": "https://github.com/Karanvir1729",
@@ -39,7 +39,7 @@
     "experience": [
         {
             "id": "daybot",
-            "role": "Co-founder & Founding Engineer",
+            "role": "Co-founder & CEO",
             "company": "Daybot",
             "duration": "Apr 2026 to Present (full time since May 2026)",
             "description": "\"Idea to Store in Minutes\": an AI store builder. A merchant describes a niche and Daybot generates a checkout-ready storefront with a supplier-backed catalog, Stripe checkout, SEO pages, customer accounts, custom domains, orders and payouts. Co-founded with my brother Mehar Khanna; both of us have been on it full time since May 2026.",
@@ -496,7 +496,7 @@
                     "children": {
                         "about.txt": {
                             "type": "file",
-                            "content": "Karanvir (Karan) Khanna, Toronto, ON\n\nCo-founder & founding engineer at Daybot (daybotai.com, daybot.ca), an AI store\nbuilder that turns a described niche into a checkout-ready storefront. Started it\nwith my brother Mehar Khanna; both of us full time since May 2026. 124 users\nlaunched 154 stores in the first two months and Daybot has done US$7K+ in revenue,\nall organic. Shipped the Daybot iOS app to the App Store in Aug 2026.\n\nGraduated from the University of Toronto in Apr 2026 with an Honours BSc,\nComputer Science Specialist and a minor in Mathematics (CGPA 3.7, Dean's List).\n\nBefore Daybot: 16 months at IPPINKA building forecasting, search and procurement\nsystems for a 5,000+ SKU catalog, and a stint at KPMG building LLM tooling for\ndata governance. Won Hack the North 2025 with Tarazoo.\n\nRun `ls projects`, `ls experience`, or `shiplog` to dig in."
+                            "content": "Karanvir (Karan) Khanna, Toronto, ON\n\nCo-founder & CEO at Daybot (daybotai.com, daybot.ca), an AI store\nbuilder that turns a described niche into a checkout-ready storefront. Started it\nwith my brother Mehar Khanna; both of us full time since May 2026. 124 users\nlaunched 154 stores in the first two months and Daybot has done US$7K+ in revenue,\nall organic. Shipped the Daybot iOS app to the App Store in Aug 2026.\n\nGraduated from the University of Toronto in Apr 2026 with an Honours BSc,\nComputer Science Specialist and a minor in Mathematics (CGPA 3.7, Dean's List).\n\nBefore Daybot: 16 months at IPPINKA building forecasting, search and procurement\nsystems for a 5,000+ SKU catalog, and a stint at KPMG building LLM tooling for\ndata governance. Won Hack the North 2025 with Tarazoo.\n\nRun `ls projects`, `ls experience`, or `shiplog` to dig in."
                         },
                         "experience": {
                             "type": "dir",
@@ -516,7 +516,7 @@
                         },
                         "contact.vcf": {
                             "type": "file",
-                            "content": "Karanvir (Karan) Khanna\nCo-founder & Founding Engineer, Daybot\nkaranvir.khanna@mail.utoronto.ca\nhttps://kkaranvir.me\nhttps://github.com/Karanvir1729"
+                            "content": "Karanvir (Karan) Khanna\nCo-founder & CEO, Daybot\nkaranvir.khanna@mail.utoronto.ca\nhttps://kkaranvir.me\nhttps://github.com/Karanvir1729"
                         }
                     }
                 }
