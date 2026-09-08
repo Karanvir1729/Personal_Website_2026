@@ -34,7 +34,7 @@ export const Welcome = () => {
                         </h1>
                         <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
                             Hi, I'm <span className="font-semibold text-white">Karan</span>, co-founder and CEO at{' '}
-                            <span className="font-semibold text-white">Daybot</span>, an AI store builder: 124 users launched
+                            <span className="font-semibold text-white">Daybot Solutions</span>, which runs two products with paying customers. Daybot, our AI store builder, had 124 users launch
                             154 stores in its first two months and it has done US$7K+ in revenue to date. UofT computer science 2026, two apps on
                             the iOS App Store, Hack the North 2025 winner.
                         </p>

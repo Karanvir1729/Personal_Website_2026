@@ -36,7 +36,8 @@ export const About: React.FC = () => {
                     time.
                 </p>
                 <p className="leading-relaxed text-white/70">
-                    I'm the co-founder and CEO of <strong className="text-white">Daybot</strong> (
+                    I'm the co-founder and CEO of <strong className="text-white">Daybot Solutions</strong>, which runs two
+                    products with paying customers. <strong className="text-white">Daybot</strong> (
                     <A href={links.daybot_company}>daybotai.com</A>, <A href={links.daybot}>daybot.ca</A>), an AI store
                     builder: a merchant describes a niche and Daybot generates a checkout-ready storefront with a
                     supplier-backed catalog, Stripe checkout, SEO pages, custom domains, orders and payouts. I started it with
@@ -52,6 +53,12 @@ export const About: React.FC = () => {
                     <A href={links.daybot_review}>reviewed Daybot on YouTube</A>, and Polar Parts, a store Daybot generated
                     that has since sold US$1.6K+ of product. Along the way: diligence with N49P, a PearX sync with Pear VC, and
                     an invitation to Entrepreneur First Selection Day in San Francisco in August 2026.
+                </p>
+                <p className="leading-relaxed text-white/70">
+                    The second product is <strong className="text-white">RacketIQ</strong>, AI match analysis for racquet
+                    sports. It went from nothing to TestFlight in nine days, converted 10 paid subscriptions in a squash club
+                    pilot, and measures 97.9% player identification accuracy on 379 hand-labelled samples. The scoring pipeline
+                    is ported to Swift so a phone can referee a live match with no server at all.
                 </p>
                 <p className="leading-relaxed text-white/70">
                     Before that I spent 16 months at <strong className="text-white">IPPINKA</strong> as an ML engineer and

@@ -40,12 +40,13 @@
         {
             "id": "daybot",
             "role": "Co-founder & CEO",
-            "company": "Daybot",
+            "company": "Daybot Solutions Inc.",
             "duration": "Apr 2026 to Present (full time since May 2026)",
-            "description": "\"Idea to Store in Minutes\": an AI store builder. A merchant describes a niche and Daybot generates a checkout-ready storefront with a supplier-backed catalog, Stripe checkout, SEO pages, customer accounts, custom domains, orders and payouts. Co-founded with my brother Mehar Khanna; both of us have been on it full time since May 2026.",
+            "description": "Parent company behind two products with paying customers. Daybot is an AI store builder: a merchant describes a niche and Daybot generates a checkout-ready storefront with a supplier-backed catalog, Stripe checkout, SEO pages, customer accounts, custom domains, orders and payouts. RacketIQ is AI match analysis for racquet sports. Co-founded with my brother Mehar Khanna; both of us have been on it full time since May 2026.",
             "bullets": [
                 "124 users launched 154 stores in the first two months (as of 10 Jul 2026), and Daybot has done US$7K+ in revenue to date, all of it organic with $0 spent on paid acquisition.",
                 "Revenue includes a US$2.1K enterprise implementation commissioned by the YouTuber Franklin AI, who then reviewed Daybot on YouTube, and Polar Parts, a Daybot-generated store with US$1.6K+ in product sales whose largest customer is a school board.",
+                "RacketIQ, our second product, went from nothing to TestFlight in 9 days and converted 10 paid subscriptions in a squash club pilot, with 97.9% player identification accuracy measured on 379 hand-labelled samples and the scorer ported to Swift so a phone can referee a live match with no server.",
                 "I own architecture, commerce logic, integrations, analytics, deployment and customer feedback: FastAPI backend on a single Vercel function, a React + TypeScript + Vite SPA covering merchant dashboard, buyer storefront and marketing site, and one Expo codebase shipping both iOS and Android.",
                 "Made a Cloudflare D1 SQL schema the single source of truth for the whole product, with query pushdown and a hermetic test suite across pytest, Playwright and jest.",
                 "Designed a multi-model generation layer, including our own fine-tuned open-source models, that races candidates in parallel and takes the first valid JSON response, keeping generation cost near zero.",
@@ -179,7 +180,7 @@
         {
             "id": "racquetai",
             "title": "RacquetAI / RacketIQ",
-            "description": "iOS-first app that records squash, tennis, pickleball and badminton matches and uses AI to keep score. Built in 9 days: 110 commits across 646 files and ~48K lines of TypeScript, with player profiles, accounts, billing and Azure-hosted video analysis, shipped to TestFlight.",
+            "description": "A Daybot Solutions product. iOS-first app that records squash, tennis, pickleball and badminton matches and uses AI to keep score. Built in 9 days: 110 commits across 646 files and ~48K lines of TypeScript, with player profiles, accounts, billing and Azure-hosted video analysis, shipped to TestFlight.",
             "tech": [
                 "Expo",
                 "React Native",
