@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Job-application working material: private. This repo is public and deploys
+# kkaranvir.me, so these must never be committed.
+/applications/
+/AGENTS.md
