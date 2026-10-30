@@ -27,3 +27,10 @@ dist-ssr
 # kkaranvir.me, so these must never be committed.
 /applications/
 /AGENTS.md
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
