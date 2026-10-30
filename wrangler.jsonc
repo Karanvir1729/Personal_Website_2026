@@ -2,6 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kkaranvir",
   "compatibility_date": "2026-10-23",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "kkaranvir.me", "custom_domain": true },
+    { "pattern": "www.kkaranvir.me", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
   },
