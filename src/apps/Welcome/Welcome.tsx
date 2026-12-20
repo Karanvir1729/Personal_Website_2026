@@ -33,10 +33,16 @@ export const Welcome = () => {
                             Welcome to KaranOS
                         </h1>
                         <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-                            Hi, I'm <span className="font-semibold text-white">Karan</span>, co-founder and CEO at{' '}
-                            <span className="font-semibold text-white">Daybot Solutions</span>, which runs two products with paying customers. Daybot, our AI store builder, had 124 users launch
-                            154 stores in its first two months and it has done US$7K+ in revenue to date. UofT computer science 2026, two apps on
-                            the iOS App Store, Hack the North 2025 winner.
+                            Hi, I'm <span className="font-semibold text-white">Karan</span>, co-founder and CEO of{' '}
+                            <a href="https://genclass.dev" target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">GenClass</a>,
+                            the open-source runtime that catches the bugs that raise no error in web apps: stale responses, double
+                            submits and race conditions. Before that I built Daybot, an AI store builder, and RacketIQ. UofT
+                            computer science 2026, Hack the North 2025 winner.
+                        </p>
+                        <p className="text-sm text-slate-400">
+                            <code className="bg-slate-800 px-2 py-1 rounded text-green-400">npx genclass</code>
+                            <span className="mx-2">·</span>
+                            <a href="https://x.com/genClass_ai" target="_blank" rel="noopener noreferrer" className="text-white hover:text-amber-200 underline underline-offset-4">@genClass_ai on X</a>
                         </p>
                     </div>
 
@@ -57,7 +63,7 @@ export const Welcome = () => {
                             <BarChart3 className="w-7 h-7 text-cyan-400 mb-2" />
                             <h3 className="font-bold mb-1">Ship Log</h3>
                             <p className="text-slate-400 text-sm">
-                                A year of output, counted: Daybot traction, App Store releases and Paxel reports.
+                                A year of output, counted: traction, App Store releases and Paxel reports.
                             </p>
                         </div>
                         <div className="p-4 bg-slate-800/50 border border-slate-700 rounded-xl hover:bg-slate-800 transition-colors">
@@ -71,7 +77,7 @@ export const Welcome = () => {
                             <User className="w-7 h-7 text-purple-400 mb-2" />
                             <h3 className="font-bold mb-1">About Me</h3>
                             <p className="text-slate-400 text-sm">
-                                The longer story: Daybot, IPPINKA, KPMG, research and side projects.
+                                The longer story: GenClass, Daybot, IPPINKA, KPMG, research and side projects.
                             </p>
                         </div>
                     </div>

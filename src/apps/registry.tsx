@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
-import { LayoutGrid, Terminal, FolderOpen, User, Briefcase, Cpu, FileText, Gamepad2, Keyboard, Box, Sparkles, Rocket } from 'lucide-react';
+import { LayoutGrid, Terminal, FolderOpen, User, Briefcase, Cpu, Gamepad2, Keyboard, Box, Sparkles, Rocket } from 'lucide-react';
 import { Projects } from './Projects/Projects';
 import { ShipLog } from './ShipLog/ShipLog';
 import { Experience } from './Experience/Experience';
 import { About } from './About/About';
 import { Skills } from './Skills/Skills';
-import { Resume } from './Resume/Resume';
+import { GenClass } from './GenClass/GenClass';
+import { GenClassMark } from '../components/os/GenClassMark';
 import { BugHunt } from './Games/BugHunt';
 import { TypingRush } from './Games/TypingRush';
 import { InventoryOptimizer } from './Games/InventoryOptimizer';
@@ -23,6 +24,14 @@ export interface App {
 }
 
 export const apps: Record<string, App> = {
+    genclass: {
+        id: 'genclass',
+        title: 'GenClass',
+        icon: <GenClassMark className="w-6 h-6" />,
+        component: <GenClass />,
+        width: 820,
+        height: 720,
+    },
     terminal: {
         id: 'terminal',
         title: 'Terminal',
@@ -74,14 +83,6 @@ export const apps: Record<string, App> = {
         component: <Skills />,
         width: 800,
         height: 600,
-    },
-    resume: {
-        id: 'resume',
-        title: 'Resume',
-        icon: <FileText size={24} />,
-        component: <Resume />,
-        width: 900,
-        height: 800,
     },
     'bug-hunt': {
         id: 'bug-hunt',

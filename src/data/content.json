@@ -1,11 +1,14 @@
 {
     "profile": {
         "name": "Karanvir (Karan) Khanna",
-        "headline": "Co-founder & CEO @ Daybot · Software Engineer · UofT CS '26",
+        "headline": "Co-Founder & CEO @ GenClass · UofT CS '26",
         "email": "karanvir.khanna@mail.utoronto.ca",
         "links": {
             "github": "https://github.com/Karanvir1729",
+            "x": "https://x.com/genClass_ai",
             "linkedin": "https://www.linkedin.com/in/karanvir-khanna/",
+            "genclass": "https://genclass.dev",
+            "genclass_repo": "https://github.com/genclass-dev/GenClass",
             "devpost": "https://devpost.com/prokaranvir",
             "medium": "https://medium.com/@prokaranvir",
             "website": "https://kkaranvir.me",
@@ -38,11 +41,41 @@
     ],
     "experience": [
         {
+            "id": "genclass",
+            "role": "Co-Founder & CEO",
+            "company": "GenClass",
+            "duration": "Oct 2026 to Present",
+            "description": "GenClass is an open-source runtime for web apps that reports the bugs that raise no error: stale responses that land over newer data, double submits, race conditions and inconsistent state, each with its evidence. Built with my brother and co-founder Mehar Khanna. Start with one command: npx genclass.",
+            "bullets": [
+                "The runtime watches the app from inside the page (fetch, XHR, WebSocket, user actions, timers, stores, errors) and a small ONNX model in a Web Worker, on WebGPU or WASM, says what went wrong. The model runs on the visitor's device.",
+                "Never makes a correct app worse: by default it only reports, and never holds, delays or changes a request, a response or a state write. Fixing is opt-in.",
+                "One command sets it up (npx genclass): account, runtime, dashboard, test workflow, GitHub App and coding agent, with the dashboard readable in the terminal.",
+                "An MCP server lets coding agents (Claude Code, Cursor, Codex) replay a race in a real browser and prove a fix, and a GitHub App reviews pull requests from what the test run recorded.",
+                "Works in React, Next.js, Vue, SvelteKit, Angular, Solid and plain HTML, with a Nuxt module, an Astro integration, a Svelte add-on and a Playwright fixture.",
+                "Trained and checked against 128 real open-source apps driven in headless Chromium, with every measured number published in the repository.",
+                "Open source under Apache-2.0. Backed by Velocity at the University of Waterloo."
+            ],
+            "tech": [
+                "TypeScript",
+                "ONNX Runtime Web",
+                "WebGPU / WASM",
+                "PyTorch",
+                "Cloudflare Workers, D1 & R2",
+                "Playwright",
+                "Vitest",
+                "MCP"
+            ],
+            "links": {
+                "site": "https://genclass.dev",
+                "repo": "https://github.com/genclass-dev/GenClass"
+            }
+        },
+        {
             "id": "daybot",
             "role": "Co-founder & CEO",
             "company": "Daybot Solutions Inc.",
-            "duration": "Apr 2026 to Present (full time since May 2026)",
-            "description": "Parent company behind two products with paying customers. Daybot is an AI store builder: a merchant describes a niche and Daybot generates a checkout-ready storefront with a supplier-backed catalog, Stripe checkout, SEO pages, customer accounts, custom domains, orders and payouts. RacketIQ is AI match analysis for racquet sports. Co-founded with my brother Mehar Khanna; both of us have been on it full time since May 2026.",
+            "duration": "Apr to Sep 2026",
+            "description": "Parent company behind two products with paying customers. Daybot is an AI store builder: a merchant describes a niche and Daybot generates a checkout-ready storefront with a supplier-backed catalog, Stripe checkout, SEO pages, customer accounts, custom domains, orders and payouts. RacketIQ is AI match analysis for racquet sports. Co-founded with my brother Mehar Khanna; we ran it full time from May 2026. One runtime bug that hit every store at once is what led us to GenClass.",
             "bullets": [
                 "124 users launched 154 stores in the first two months (as of 10 Jul 2026), and Daybot has done US$7K+ in revenue to date, all of it organic with $0 spent on paid acquisition.",
                 "Revenue includes a US$2.1K enterprise implementation commissioned by the YouTuber Franklin AI, who then reviewed Daybot on YouTube, and Polar Parts, a Daybot-generated store with US$1.6K+ in product sales whose largest customer is a school board.",
@@ -146,6 +179,24 @@
         }
     ],
     "projects": [
+        {
+            "id": "genclass",
+            "title": "GenClass",
+            "description": "Open-source runtime that reports the bugs that raise no error in web apps: stale responses, double submits and race conditions, with the evidence. A small model runs in the browser on WebGPU or WASM. By default it only reports and never changes a request. Comes with a CLI (npx genclass), an MCP server for coding agents, a GitHub App and a Playwright fixture.",
+            "tech": [
+                "TypeScript",
+                "ONNX Runtime Web",
+                "WebGPU",
+                "Cloudflare Workers",
+                "Playwright",
+                "MCP"
+            ],
+            "links": {
+                "site": "https://genclass.dev",
+                "repo": "https://github.com/genclass-dev/GenClass"
+            },
+            "highlight": "💥 Open source · npx genclass"
+        },
         {
             "id": "rallylens",
             "title": "RallyLens",
@@ -422,6 +473,7 @@
         "ml_and_data": [
             "PyTorch",
             "Hugging Face",
+            "ONNX Runtime Web (WebGPU / WASM)",
             "TensorFlow",
             "scikit-learn",
             "XGBoost",
@@ -458,7 +510,7 @@
             "AWS",
             "Azure",
             "Vercel",
-            "Cloudflare D1 & DNS",
+            "Cloudflare Workers, D1, R2 & DNS",
             "Supabase",
             "Docker / Docker Swarm",
             "Kubernetes",
@@ -497,7 +549,7 @@
                     "children": {
                         "about.txt": {
                             "type": "file",
-                            "content": "Karanvir (Karan) Khanna, Toronto, ON\n\nCo-founder & CEO at Daybot (daybotai.com, daybot.ca), an AI store\nbuilder that turns a described niche into a checkout-ready storefront. Started it\nwith my brother Mehar Khanna; both of us full time since May 2026. 124 users\nlaunched 154 stores in the first two months and Daybot has done US$7K+ in revenue,\nall organic. Shipped the Daybot iOS app to the App Store in Aug 2026.\n\nGraduated from the University of Toronto in Apr 2026 with an Honours BSc,\nComputer Science Specialist and a minor in Mathematics (CGPA 3.7, Dean's List).\n\nBefore Daybot: 16 months at IPPINKA building forecasting, search and procurement\nsystems for a 5,000+ SKU catalog, and a stint at KPMG building LLM tooling for\ndata governance. Won Hack the North 2025 with Tarazoo.\n\nRun `ls projects`, `ls experience`, or `shiplog` to dig in."
+                            "content": "Karanvir (Karan) Khanna, Toronto, ON\n\nCo-Founder & CEO at GenClass (genclass.dev), an open-source runtime for web\napps that reports the bugs that raise no error: stale responses, double\nsubmits and race conditions, with the evidence. Try it: npx genclass\n\nBefore GenClass I co-founded Daybot (daybotai.com, daybot.ca), an AI store\nbuilder that turns a described niche into a checkout-ready storefront, with my\nbrother Mehar Khanna. 124 users\nlaunched 154 stores in the first two months and Daybot has done US$7K+ in revenue,\nall organic. Shipped the Daybot iOS app to the App Store in Aug 2026.\n\nGraduated from the University of Toronto in Apr 2026 with an Honours BSc,\nComputer Science Specialist and a minor in Mathematics (CGPA 3.7, Dean's List).\n\nEarlier: 16 months at IPPINKA building forecasting, search and procurement\nsystems for a 5,000+ SKU catalog, and a stint at KPMG building LLM tooling for\ndata governance. Won Hack the North 2025 with Tarazoo.\n\nX: @genClass_ai (https://x.com/genClass_ai)\n\nRun `ls projects`, `ls experience`, or `shiplog` to dig in."
                         },
                         "experience": {
                             "type": "dir",
@@ -517,7 +569,7 @@
                         },
                         "contact.vcf": {
                             "type": "file",
-                            "content": "Karanvir (Karan) Khanna\nCo-founder & CEO, Daybot\nkaranvir.khanna@mail.utoronto.ca\nhttps://kkaranvir.me\nhttps://github.com/Karanvir1729"
+                            "content": "Karanvir (Karan) Khanna\nCo-Founder & CEO, GenClass\nkaranvir.khanna@mail.utoronto.ca\nhttps://genclass.dev\nhttps://kkaranvir.me\nhttps://x.com/genClass_ai\nhttps://github.com/Karanvir1729"
                         }
                     }
                 }

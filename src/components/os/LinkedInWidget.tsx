@@ -28,7 +28,7 @@ export const LinkedInWidget = () => {
                     <h4 className="text-white font-semibold text-lg">Karanvir Khanna</h4>
                     <div className="flex items-center gap-1.5 text-white/90 text-sm">
                         <Briefcase className="w-3.5 h-3.5" />
-                        <span>Software Engineer</span>
+                        <span>Co-Founder & CEO, GenClass</span>
                     </div>
                 </div>
             </div>

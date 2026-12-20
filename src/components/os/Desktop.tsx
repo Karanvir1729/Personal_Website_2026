@@ -4,7 +4,8 @@ import { Taskbar } from './Taskbar';
 import { Window } from './Window';
 import { apps } from '../../apps/registry';
 import { ChessStatsWidget } from './ChessStatsWidget';
-import { ResumeWidget } from './ResumeWidget';
+import { GenClassWidget } from './GenClassWidget';
+import { XWidget } from './XWidget';
 import { GitHubWidget } from './GitHubWidget';
 import { LinkedInWidget } from './LinkedInWidget';
 import { DevPostWidget } from './DevPostWidget';
@@ -67,19 +68,20 @@ export const Desktop = () => {
 
             {/* Desktop Widgets - Hidden on mobile/tablet, 3x2 grid with large tiles */}
             <div className="absolute top-6 right-6 z-0 hidden xl:grid gap-3 pointer-events-none" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: 'repeat(2, minmax(180px, auto))', width: '600px' }}>
-                {/* Row 1: Resume (large, spans 2 cols), GitHub */}
+                {/* Row 1: GenClass (large, spans 2 cols), GitHub */}
                 <div className="pointer-events-auto col-span-2 row-span-1" style={{ minHeight: '200px' }}>
-                    <ResumeWidget />
+                    <GenClassWidget />
                 </div>
                 <div className="pointer-events-auto">
                     <GitHubWidget />
                 </div>
 
-                {/* Row 2: Chess (large, spans 2 cols), LinkedIn, DevPost, Medium stacked */}
+                {/* Row 2: Chess (large, spans 2 cols), X, LinkedIn, DevPost, Medium stacked */}
                 <div className="pointer-events-auto col-span-2 row-span-1" style={{ minHeight: '200px' }}>
                     <ChessStatsWidget />
                 </div>
                 <div className="pointer-events-auto flex flex-col gap-3">
+                    <XWidget />
                     <LinkedInWidget />
                     <DevPostWidget />
                     <MediumWidget />

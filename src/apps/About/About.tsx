@@ -32,16 +32,26 @@ export const About: React.FC = () => {
             <div className="bg-white/5 rounded-xl p-6 max-w-2xl text-left border border-white/10 mt-4 space-y-4">
                 <p className="leading-relaxed text-white/70">
                     I go by <strong className="text-white">Karan</strong>. I graduated from the University of Toronto in April 2026
-                    with an Honours BSc, Computer Science Specialist with a minor in Mathematics, and I now build products full
+                    with an Honours BSc, Computer Science Specialist with a minor in Mathematics, and I now build GenClass full
                     time.
                 </p>
                 <p className="leading-relaxed text-white/70">
-                    I'm the co-founder and CEO of <strong className="text-white">Daybot Solutions</strong>, which runs two
-                    products with paying customers. <strong className="text-white">Daybot</strong> (
+                    I'm the co-founder and CEO of <strong className="text-white">GenClass</strong> (
+                    <A href={links.genclass}>genclass.dev</A>, <A href={links.genclass_repo}>code on GitHub</A>), an
+                    open-source runtime for web apps that reports the bugs that raise no error: a stale response that lands
+                    over newer data, a double submit, a race condition. A small model runs in the browser, on WebGPU or WASM,
+                    and every report comes with its evidence. By default it only reports and never changes a request. It also
+                    gives coding agents an MCP server to replay a race and prove the fix, and a GitHub App that reviews pull
+                    requests. I build it with my brother Mehar Khanna. One command to try it:{' '}
+                    <code className="bg-black/40 px-1.5 py-0.5 rounded text-green-400">npx genclass</code>.
+                </p>
+                <p className="leading-relaxed text-white/70">
+                    GenClass came out of <strong className="text-white">Daybot Solutions</strong>, the company we started
+                    first, where one runtime bug hit every store at once. <strong className="text-white">Daybot</strong> (
                     <A href={links.daybot_company}>daybotai.com</A>, <A href={links.daybot}>daybot.ca</A>), an AI store
                     builder: a merchant describes a niche and Daybot generates a checkout-ready storefront with a
                     supplier-backed catalog, Stripe checkout, SEO pages, custom domains, orders and payouts. I started it with
-                    my brother Mehar Khanna and we have both been on it full time since May 2026. I own the architecture,
+                    Mehar and we ran it full time from May 2026. I owned the architecture,
                     commerce logic, integrations, analytics, deployment and customer feedback: FastAPI, React, one Expo
                     codebase shipping iOS and Android, and a Cloudflare D1 schema as the single source of truth. The{' '}
                     <A href={links.appstore_daybot}>Daybot iOS app</A> went live on the App Store in August 2026.
@@ -104,7 +114,8 @@ export const About: React.FC = () => {
                     <div className="flex gap-4 justify-center mt-3">
                         <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">GitHub</a>
                         <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">LinkedIn</a>
-                        <a href={links.daybot} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">Daybot</a>
+                        <a href={links.x} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">X</a>
+                        <a href={links.genclass} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">GenClass</a>
                     </div>
                 </div>
             </div>

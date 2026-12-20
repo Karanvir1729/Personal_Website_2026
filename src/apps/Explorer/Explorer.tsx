@@ -25,11 +25,7 @@ export const Explorer: React.FC = () => {
             // Open file
             // Simple interaction: if .json, maybe open a viewer?
             // For now, launch a generic Text Viewer or specific app
-            if (path.endsWith('.pdf')) {
-                launchApp('resume', <div className="p-4">PDF Viewer Placeholder</div>, { title: 'Resume' });
-            } else {
-                launchApp('text-viewer', <div className="p-4 text-white custom-scrollbar overflow-auto h-full"><pre>{node.content}</pre></div>, { title: path });
-            }
+            launchApp('text-viewer', <div className="p-4 text-white custom-scrollbar overflow-auto h-full"><pre>{node.content}</pre></div>, { title: path });
         }
     };
 

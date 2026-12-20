@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowRight, Sparkles, Terminal, FolderOpen, Gamepad2, Briefcase, BarChart3 } from 'lucide-react';
+import { X, ArrowRight, Sparkles, Terminal, FolderOpen, Gamepad2, Briefcase, BarChart3, Rocket } from 'lucide-react';
 
 interface TourStep {
     title: string;
@@ -20,6 +20,12 @@ const tourSteps: TourStep[] = [
         icon: <Sparkles className="w-8 h-8" />,
     },
     {
+        title: "GenClass",
+        description: "What I'm building now: the open-source runtime that catches the bugs that raise no error in web apps. Open the GenClass app, or run npx genclass in your own project.",
+        icon: <Rocket className="w-8 h-8" />,
+        highlight: "genclass",
+    },
+    {
         title: "Desktop Icons",
         description: "Click any icon to open an app. Explore my Projects, Experience, Skills, and more!",
         icon: <FolderOpen className="w-8 h-8" />,
@@ -27,7 +33,7 @@ const tourSteps: TourStep[] = [
     },
     {
         title: "Ship Log",
-        description: "Want the receipts? Ship Log counts a year of output: Daybot traction, App Store releases, Paxel reports from Y Combinator, agent hours by month, and a month-by-month shipping timeline.",
+        description: "Want the receipts? Ship Log counts a year of output: GenClass and Daybot, App Store releases, Paxel reports from Y Combinator, agent hours by month, and a month-by-month shipping timeline.",
         icon: <BarChart3 className="w-8 h-8" />,
         highlight: "shiplog",
     },
