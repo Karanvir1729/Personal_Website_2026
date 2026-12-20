@@ -21,7 +21,7 @@ const tourSteps: TourStep[] = [
     },
     {
         title: "GenClass",
-        description: "What I'm building now: the open-source runtime that catches the bugs that raise no error in web apps. Open the GenClass app, or run npx genclass in your own project.",
+        description: "What I'm building now: the open-source runtime that catches the bugs that raise no error in web apps. It is running on this page. Open Bug Lab, break the site, and watch it catch you.",
         icon: <Rocket className="w-8 h-8" />,
         highlight: "genclass",
     },

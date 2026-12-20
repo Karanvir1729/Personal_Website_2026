@@ -6,6 +6,7 @@ import { apps } from '../../apps/registry';
 import { ChessStatsWidget } from './ChessStatsWidget';
 import { GenClassWidget } from './GenClassWidget';
 import { XWidget } from './XWidget';
+import { barrage } from '../../fx/boom';
 import { GitHubWidget } from './GitHubWidget';
 import { LinkedInWidget } from './LinkedInWidget';
 import { DevPostWidget } from './DevPostWidget';
@@ -15,17 +16,18 @@ export const Desktop = () => {
     const { windows } = useOSStore();
     const desktopRef = useRef<HTMLDivElement>(null);
 
-    // Auto-launch Welcome app
+    // First visit of a session: the desktop arrives under fire and the Bug Lab (the live GenClass demo) opens.
     useEffect(() => {
         const hasVisited = sessionStorage.getItem('hasVisited');
         if (!hasVisited) {
-            useOSStore.getState().launchApp('welcome', apps.welcome.component, {
-                title: apps.welcome.title,
-                icon: apps.welcome.icon,
+            useOSStore.getState().launchApp('buglab', apps.buglab.component, {
+                title: apps.buglab.title,
+                icon: apps.buglab.icon,
                 // The store centres and clamps the window to the viewport.
-                size: { width: apps.welcome.width || 900, height: apps.welcome.height || 700 },
+                size: { width: apps.buglab.width || 900, height: apps.buglab.height || 700 },
             });
             sessionStorage.setItem('hasVisited', 'true');
+            barrage(6, 1);
         }
     }, []);
 

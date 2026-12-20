@@ -1,5 +1,7 @@
 import React from 'react';
-import { ExternalLink, Github, Cpu, ShieldCheck, Bot, Zap } from 'lucide-react';
+import { ExternalLink, Github, Cpu, ShieldCheck, Bot, Zap, Bomb } from 'lucide-react';
+import { useOSStore } from '../../store/useOSStore';
+import { BugLab } from '../BugLab/BugLab';
 import { GenClassMark } from '../../components/os/GenClassMark';
 import content from '../../data/content.json';
 
@@ -49,6 +51,12 @@ export const GenClass: React.FC = () => {
                 </code>
 
                 <div className="relative flex gap-3 flex-wrap justify-center">
+                    <button
+                        onClick={() => useOSStore.getState().launchApp('buglab', <BugLab />, { title: 'Bug Lab', icon: <Bomb size={24} />, size: { width: 1040, height: 800 } })}
+                        className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-bold rounded-lg px-5 py-2.5 shadow-[0_0_24px_rgba(255,107,44,0.6)]"
+                    >
+                        <Bomb className="w-4 h-4" /> See it catch a bug, live
+                    </button>
                     <a
                         href={links.genclass}
                         target="_blank"

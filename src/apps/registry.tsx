@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
-import { LayoutGrid, Terminal, FolderOpen, User, Briefcase, Cpu, Gamepad2, Keyboard, Box, Sparkles, Rocket } from 'lucide-react';
+import { LayoutGrid, Terminal, FolderOpen, User, Briefcase, Cpu, Gamepad2, Keyboard, Box, Sparkles, Rocket, Bomb } from 'lucide-react';
 import { Projects } from './Projects/Projects';
 import { ShipLog } from './ShipLog/ShipLog';
 import { Experience } from './Experience/Experience';
 import { About } from './About/About';
 import { Skills } from './Skills/Skills';
 import { GenClass } from './GenClass/GenClass';
+import { BugLab } from './BugLab/BugLab';
 import { GenClassMark } from '../components/os/GenClassMark';
 import { BugHunt } from './Games/BugHunt';
 import { TypingRush } from './Games/TypingRush';
@@ -24,6 +25,14 @@ export interface App {
 }
 
 export const apps: Record<string, App> = {
+    buglab: {
+        id: 'buglab',
+        title: 'Bug Lab',
+        icon: <Bomb size={24} />,
+        component: <BugLab />,
+        width: 1040,
+        height: 800,
+    },
     genclass: {
         id: 'genclass',
         title: 'GenClass',

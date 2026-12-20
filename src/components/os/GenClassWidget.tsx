@@ -1,4 +1,6 @@
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Github, Bomb } from 'lucide-react';
+import { useOSStore } from '../../store/useOSStore';
+import { apps } from '../../apps/registry';
 import { GenClassMark } from './GenClassMark';
 
 // The large desktop tile: what I am building now.
@@ -28,6 +30,12 @@ export const GenClassWidget = () => {
                 <code className="bg-black/60 border border-white/10 rounded-md px-3 py-1.5 text-sm text-white font-mono">
                     <span className="text-green-400">$</span> npx genclass
                 </code>
+                <button
+                    onClick={() => useOSStore.getState().launchApp('buglab', apps.buglab.component, { title: apps.buglab.title, icon: apps.buglab.icon, size: { width: apps.buglab.width || 900, height: apps.buglab.height || 700 } })}
+                    className="inline-flex items-center gap-1.5 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white text-sm font-bold rounded-md px-3 py-1.5 shadow-[0_0_18px_rgba(255,107,44,0.6)]"
+                >
+                    <Bomb className="w-3.5 h-3.5" /> Break this site
+                </button>
                 <a
                     href="https://genclass.dev"
                     target="_blank"
